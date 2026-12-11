@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f7f2">
+<meta name="theme-color" content="#477b65">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="خانه‌یار">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>خانه‌یار | مدیریت ساده خانه و خانواده</title>
 <style>
 :root{
@@ -72,6 +79,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-vis
     <header class="topbar">
       <div><h1 id="pageTitle">خانه</h1><div class="subdate" id="todayLabel"></div></div>
       <div class="top-actions">
+        <button class="btn soft small" id="installAppButton" type="button" hidden>⇩ نصب برنامه</button>
         <button class="btn secondary-action" id="backupTop">ذخیره پشتیبان</button>
         <button class="btn primary" id="newTaskTop">＋ وظیفه جدید</button>
       </div>
@@ -636,6 +644,54 @@ if(localStorage.getItem(LEGACY_KEY)&&!localStorage.getItem('khanehyar_migration_
   localStorage.setItem('khanehyar_migration_notice_v2','1');
   setTimeout(()=>toast('اطلاعات نسخه قبلی خانه‌یار منتقل شد. لطفاً از بخش پشتیبان، یک نسخه پشتیبان ذخیره کنید.'),700);
 }
+</script>
+<script>
+// PWA setup: register the service worker only in secure contexts (HTTPS/localhost).
+(function setupKhanehyarPWA(){
+  const installButton = document.getElementById('installAppButton');
+  let deferredInstallPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (installButton) installButton.hidden = false;
+  });
+
+  if (installButton) {
+    installButton.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      installButton.disabled = true;
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted' && typeof toast === 'function') {
+          toast('درخواست نصب خانه‌یار پذیرفته شد.');
+        }
+      } catch (error) {
+        console.warn('PWA installation prompt was not completed:', error);
+      } finally {
+        deferredInstallPrompt = null;
+        installButton.hidden = true;
+        installButton.disabled = false;
+      }
+    });
+  }
+
+  window.addEventListener('appinstalled', () => {
+    if (installButton) installButton.hidden = true;
+    if (typeof toast === 'function') toast('خانه‌یار با موفقیت نصب شد.');
+  });
+
+  const secureOrigin = location.protocol === 'https:' ||
+    location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && secureOrigin) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then(registration => registration.update().catch(() => {}))
+        .catch(error => console.warn('Service Worker registration failed:', error));
+    }, { once: true });
+  }
+})();
 </script>
 </body>
 </html>
