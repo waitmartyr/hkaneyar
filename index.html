@@ -2,629 +2,640 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<title>خانه‌یار | نسخه نهایی</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f2">
+<title>خانه‌یار | مدیریت ساده خانه و خانواده</title>
 <style>
 :root{
- --bg:#f4f6fa;--panel:#fff;--panel2:#f8fafc;--text:#172033;--muted:#697386;--line:#e5e9f0;
- --primary:#3157d5;--primary2:#2745ac;--good:#138a62;--warn:#c78116;--danger:#c2414d;--shadow:0 12px 34px rgba(15,23,42,.07);
- --radius:20px;--radius2:14px
+  --bg:#f5f7f2;--surface:#fff;--surface-2:#f8faf7;--ink:#26332e;--muted:#718078;
+  --line:#e3eae4;--primary:#477b65;--primary-dark:#315e4b;--primary-soft:#e9f2ec;
+  --accent:#e9b86c;--danger:#c65d5d;--danger-soft:#fff0ef;--warning:#ad7828;--warning-soft:#fff6e6;
+  --shadow:0 7px 25px rgba(42,68,53,.06);--radius:18px
 }
-*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
-.sidebar{position:sticky;top:0;height:100vh;background:#0b1220;color:#fff;padding:22px 16px;display:flex;flex-direction:column;gap:18px}
-.brand{display:flex;align-items:center;gap:12px;padding:8px 10px 18px;border-bottom:1px solid rgba(255,255,255,.09)}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#5275ff,#2443b2);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 24px rgba(49,87,213,.35)}
-.brand b{font-size:18px}.brand small{display:block;color:#aeb8ca;margin-top:3px}
-.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#b8c2d4;text-align:right;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:10px}
-.nav button:hover,.nav button.active{background:rgba(255,255,255,.09);color:#fff}.nav .ico{width:22px;text-align:center}
-.sidebar-bottom{margin-top:auto;display:grid;gap:8px}.side-action{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff;padding:10px 12px;border-radius:12px}
-.main{min-width:0}.topbar{height:74px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
-.topbar h1{font-size:19px;margin:0}.top-actions{display:flex;gap:8px;align-items:center}.iconbtn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 13px}.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}.btn.good{background:var(--good);border-color:var(--good);color:#fff}.btn.danger{color:var(--danger)}.btn.ghost{background:transparent}
-.content{padding:26px;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}
-.hero{background:linear-gradient(135deg,#101a31,#1d315d);color:#fff;border-radius:26px;padding:26px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center}
-.hero h2{margin:0 0 8px;font-size:24px}.hero p{margin:0;color:#cdd6e8;line-height:1.9}.hero-actions{display:flex;gap:8px;flex-wrap:wrap}.hero .btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#fff}
-.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}.card h3{margin:0 0 12px;font-size:16px}.muted{color:var(--muted)}
-.kpi{display:flex;align-items:center;justify-content:space-between}.kpi strong{font-size:27px}.kpi .badge{font-size:12px;padding:6px 9px;border-radius:999px;background:#eef2ff;color:var(--primary)}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}.section-title h3{margin:0}
-.progress{height:9px;background:#edf0f5;border-radius:999px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),#6d86ed);border-radius:inherit}
-.ring{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--primary) var(--p),#e9edf5 0);position:relative}.ring:after{content:"";position:absolute;inset:9px;background:var(--panel);border-radius:50%}.ring span{position:relative;z-index:1;font-weight:700}
-.category{display:grid;gap:10px}.catrow{padding:12px;border:1px solid var(--line);border-radius:14px}.cathead{display:flex;justify-content:space-between;margin-bottom:8px}
-.task{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-bottom:9px}.check{width:24px;height:24px;border:2px solid #cbd3e1;border-radius:8px;display:grid;place-items:center;flex:0 0 auto}.task.done .check{background:var(--good);border-color:var(--good);color:#fff}.task.done .task-title{text-decoration:line-through;color:#8992a3}.task-title{font-weight:700}.task-meta{font-size:12px;color:var(--muted);margin-top:5px}.task-body{flex:1;min-width:0}.task-actions{display:flex;gap:5px}.mini{border:0;background:var(--panel2);border-radius:9px;padding:6px 8px}
-.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.tab{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:12px;white-space:nowrap}.tab.active{background:#eaf0ff;border-color:#cdd8ff;color:var(--primary);font-weight:700}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.search{flex:1;min-width:210px}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);outline:none}.field:focus{border-color:#91a4ee;box-shadow:0 0 0 3px #e9edff}
-textarea.field{min-height:110px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.formgrid .full{grid-column:1/-1}.label{font-size:12px;color:var(--muted);display:block;margin:0 0 6px}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px}.table{width:100%;border-collapse:collapse;min-width:680px}.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:right}.table th{background:var(--panel2);font-size:12px;color:var(--muted)}
-.empty{padding:34px;text-align:center;color:var(--muted);border:1px dashed #cfd6e2;border-radius:16px}
-.flash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.flash{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.flash canvas{width:100%;display:block}.flash-body{padding:12px}.flash-actions{display:flex;gap:7px;margin-top:9px}
-.timeline{display:grid;gap:10px}.event{display:flex;gap:12px}.dot{width:10px;height:10px;border-radius:50%;background:var(--primary);margin-top:8px;flex:0 0 auto}
-.modal-back{position:fixed;inset:0;background:rgba(5,10,20,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}.modal-back.open{display:flex}.modal{background:var(--panel);border-radius:22px;max-width:720px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.22)}.modal-head{padding:18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}.modal-body{padding:18px}.modal-foot{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-start;gap:8px}
-.toast{position:fixed;left:22px;bottom:22px;background:#111827;color:#fff;padding:12px 16px;border-radius:13px;opacity:0;transform:translateY(10px);transition:.25s;z-index:100}.toast.show{opacity:1;transform:none}
-.badge2{display:inline-flex;padding:5px 9px;border-radius:999px;background:#f1f4f9;color:#596579;font-size:11px}.goodtxt{color:var(--good)}.warntxt{color:var(--warn)}.danger-txt{color:var(--danger)}
-.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.quick button{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:15px;text-align:right}.quick b{display:block;margin-top:8px}
-.notice{padding:12px 14px;border-radius:14px;background:#f4f7ff;border:1px solid #dce4ff;color:#3d4e87;line-height:1.8}
-.task-report-bar{display:flex;gap:8px;flex-wrap:wrap;padding:11px;margin:12px 0;background:var(--panel2);border:1px solid var(--line);border-radius:15px}
-.task-report-bar .btn{flex:0 0 auto}
-@media(max-width:720px){.task-report-bar{position:sticky;z-index:5;bottom:78px;box-shadow:0 8px 24px rgba(15,23,42,.10)}.task-report-bar .btn{flex:1;min-width:145px;font-size:12px}}
-@media(max-width:1100px){.app{grid-template-columns:84px 1fr}.sidebar{padding:18px 10px}.brand div:not(.logo),.nav span:not(.ico),.side-action span{display:none}.brand{justify-content:center}.nav button{justify-content:center}.g4{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(3,1fr)}.flash-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.app{display:block}.sidebar{position:fixed;bottom:0;top:auto;width:100%;height:72px;z-index:30;padding:7px 8px;border-top:1px solid rgba(255,255,255,.1);overflow:hidden}.brand,.sidebar-bottom{display:none}.nav{display:flex;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;touch-action:pan-x}.nav::-webkit-scrollbar{height:4px}.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:9px}.nav button{flex:0 0 76px;padding:8px 6px;flex-direction:column;font-size:10px;gap:2px;scroll-snap-align:start}.nav span:not(.ico){display:block}.main{padding-bottom:78px}.topbar{padding:0 14px}.content{padding:15px}.hero{padding:20px;display:block}.hero-actions{margin-top:15px}.g4,.g3,.g2,.formgrid{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.flash-grid{grid-template-columns:1fr}.top-actions .hide-sm{display:none}.ring{width:95px;height:95px}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b7d8c4;outline-offset:2px}
+.app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
+.sidebar{height:100vh;position:sticky;top:0;background:#29483b;color:#fff;padding:22px 15px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand-mark{width:44px;height:44px;border-radius:15px;background:#e4eee5;color:#315e4b;display:grid;place-items:center;font-size:24px}
+.brand b{font-size:19px}.brand small{display:block;color:#c7d8ce;font-size:11px;margin-top:5px}
+.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d9e6de;text-align:right;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:14px}
+.nav button:hover,.nav button.active{background:rgba(255,255,255,.13);color:#fff}.nav .ico{width:23px;text-align:center;font-size:18px}
+.side-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding:15px 5px 0;color:#c7d8ce;font-size:11px;line-height:2}
+.main{min-width:0}.topbar{height:76px;background:rgba(255,255,255,.93);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.topbar h1{font-size:19px;margin:0}.topbar .subdate{font-size:11px;color:var(--muted);margin-top:6px}
+.top-actions{display:flex;gap:8px;align-items:center}.btn,.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:13px;transition:.15s}
+.btn:hover,.iconbtn:hover{border-color:#b7cdbd;background:#f9fcf9}.btn.primary{background:var(--primary);border-color:var(--primary);color:white}.btn.primary:hover{background:var(--primary-dark)}.btn.soft{background:var(--primary-soft);border-color:var(--primary-soft);color:var(--primary-dark)}.btn.danger{background:var(--danger-soft);border-color:#f4d4d2;color:var(--danger)}.btn.small{padding:7px 10px;font-size:11px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.content{max-width:1380px;margin:0 auto;padding:25px}.page{display:none}.page.active{display:block}
+.welcome{background:linear-gradient(120deg,#315e4b,#477b65);color:white;border-radius:23px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow)}
+.welcome h2{font-size:22px;margin:0 0 9px}.welcome p{margin:0;color:#e3eee7;font-size:13px;line-height:1.9;max-width:600px}.welcome-actions{display:flex;gap:8px;flex-wrap:wrap}.welcome .btn{background:#ffffff1c;border-color:#ffffff47;color:white}.welcome .btn:hover{background:#ffffff2b}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px}.stat .label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:7px}.stat .symbol{width:42px;height:42px;border-radius:14px;background:var(--primary-soft);display:grid;place-items:center;font-size:20px}
+.two-col{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);margin-top:17px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}.card h3{font-size:15px;margin:0 0 13px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 12px}.section-head h2,.section-head h3{font-size:16px;margin:0}.muted{color:var(--muted)}.small-text{font-size:11px;color:var(--muted)}
+.progress{height:8px;background:#edf1ed;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#6f9d82;border-radius:99px}.progress-caption{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+.task-list{display:grid;gap:9px}.task-card{border:1px solid var(--line);background:#fff;border-radius:15px;padding:13px;display:flex;align-items:flex-start;gap:11px}.task-card.completed{background:#fafcf9}.tick{width:25px;height:25px;flex:0 0 25px;border:2px solid #c7d5cb;border-radius:8px;background:white;color:white;display:grid;place-items:center;padding:0;margin-top:1px}.tick.checked{background:var(--primary);border-color:var(--primary)}.task-main{min-width:0;flex:1}.task-title{font-weight:700;font-size:13px;line-height:1.8}.completed .task-title{text-decoration:line-through;color:#87938b}.task-meta{font-size:11px;color:var(--muted);line-height:1.9;margin-top:3px;overflow-wrap:anywhere}.task-actions{display:flex;gap:5px;flex-wrap:wrap}.mini-btn{border:0;background:#f2f6f2;color:#65766c;border-radius:9px;padding:7px 8px;font-size:11px}.mini-btn:hover{background:#e6efe8;color:#315e4b}.assignees{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.person-chip{display:inline-flex;align-items:center;gap:5px;background:#f1f6f1;color:#456b55;padding:4px 8px;border-radius:99px;font-size:10px}.person-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#6c9a7c}.person-chip.unassigned{background:var(--warning-soft);color:var(--warning)}
+.empty{padding:26px 14px;text-align:center;background:var(--surface-2);border:1px dashed #cbd8ce;border-radius:14px;color:var(--muted);font-size:12px;line-height:2}.empty .empty-icon{font-size:25px;margin-bottom:7px}.empty b{color:var(--ink);display:block;font-size:13px}
+.member-list{display:grid;gap:10px}.member-row{display:flex;align-items:center;gap:11px;padding:10px;border:1px solid var(--line);border-radius:14px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#315e4b;background:#e7f0e9;font-weight:bold;flex:0 0 auto}.member-info{flex:1;min-width:0}.member-info b{font-size:13px}.member-info small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.member-progress{width:110px;max-width:28%}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:13px 0}.field{width:100%;border:1px solid #dce5dd;background:#fff;color:var(--ink);border-radius:11px;padding:11px 12px;min-width:0;font-size:13px}.field:focus{border-color:#83ae91;outline:none;box-shadow:0 0 0 3px #eaf3ec}.jalali-date{direction:ltr;text-align:right;unicode-bidi:isolate;letter-spacing:.2px}.search-field{flex:1;min-width:200px}.select-field{width:auto;min-width:145px;max-width:220px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-field{min-width:0}.form-field.full{grid-column:1/-1}.form-label{display:block;font-size:11px;color:#607168;margin:0 0 6px}.help{font-size:10px;color:var(--muted);line-height:1.8;margin-top:5px}.member-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:10px;max-height:180px;overflow:auto}.member-option{display:flex;align-items:center;gap:8px;padding:7px;border-radius:9px;font-size:12px}.member-option:hover{background:#edf4ee}.member-option input{accent-color:var(--primary);width:16px;height:16px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px}.table{width:100%;border-collapse:collapse;min-width:590px}.table th,.table td{text-align:right;padding:11px;border-bottom:1px solid var(--line);font-size:12px}.table th{background:var(--surface-2);color:var(--muted);font-weight:500}.table tr:last-child td{border-bottom:0}.status{font-size:10px;padding:4px 8px;border-radius:99px;display:inline-block}.status.good{background:var(--primary-soft);color:var(--primary-dark)}.status.warn{background:var(--warning-soft);color:var(--warning)}.status.bad{background:var(--danger-soft);color:var(--danger)}
+.notice{background:#f0f6f0;border:1px solid #dfebe0;color:#4d6956;padding:12px 14px;border-radius:13px;font-size:11px;line-height:1.9}.notice.warn{background:var(--warning-soft);border-color:#f2e2c5;color:#8e672a}.notice.danger{background:var(--danger-soft);border-color:#f2d8d6;color:#a64c4c}
+.modal-back{position:fixed;inset:0;background:#18251f80;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.modal-back.open{display:flex}.modal{width:min(610px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 22px 70px #17251d44}.modal-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head b{font-size:15px}.modal-body{padding:18px}.modal-foot{display:flex;gap:8px;justify-content:flex-start;padding:13px 18px;border-top:1px solid var(--line)}.close-btn{border:0;background:#f1f4f1;border-radius:9px;width:33px;height:33px;font-size:19px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:22px;z-index:100;background:#253a30;color:#fff;padding:12px 17px;border-radius:12px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}
+.footer-note{font-size:10px;color:var(--muted);line-height:1.9;margin-top:14px}.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.family-card{display:flex;align-items:center;gap:12px}.family-card .member-info{flex:1}.family-actions{display:flex;gap:5px}
+@media(max-width:1050px){.app{grid-template-columns:205px minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.content{padding:20px}}
+@media(max-width:720px){.app{display:block}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:70px;z-index:30;padding:6px 5px;border-radius:16px 16px 0 0;display:block}.brand,.side-bottom{display:none}.nav{display:flex;justify-content:flex-start;overflow-x:auto;gap:3px;height:58px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{flex:1 0 61px;min-width:61px;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;padding:5px 2px;font-size:9px;border-radius:10px}.nav .ico{font-size:16px;width:auto}.main{padding-bottom:78px}.topbar{height:65px;padding:0 13px}.topbar h1{font-size:16px}.topbar .subdate{font-size:10px}.top-actions .secondary-action{display:none}.content{padding:13px}.welcome{padding:19px;display:block}.welcome h2{font-size:18px;line-height:1.7}.welcome p{font-size:11px}.welcome-actions{margin-top:14px}.welcome-actions .btn{flex:1}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}.stat .label{font-size:10px}.stat .symbol{width:35px;height:35px;font-size:17px}.card{padding:14px}.section-head{margin:19px 0 10px}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.member-picker{grid-template-columns:1fr}.member-progress{max-width:24%}.toolbar .select-field{flex:1;min-width:120px}.task-actions{flex-direction:column}.task-actions .mini-btn{padding:6px}.toast{left:10px;right:10px;bottom:84px;text-align:center}.settings-grid{grid-template-columns:1fr}}
+
+.priority-low{background:#edf1f4;color:#60717d}.priority-medium{background:#fff4df;color:#956b22}.priority-high{background:#ffeded;color:#b34848}
+.score-line{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.score-chip{display:inline-flex;align-items:center;gap:5px;border-radius:99px;background:#eef5ef;color:#37664c;padding:4px 8px;font-size:10px}.score-chip b{font-size:11px}
+.report-tabs{display:flex;gap:7px;overflow:auto;padding-bottom:5px}.report-tabs button{white-space:nowrap}.report-tabs button.active{background:var(--primary-soft);border-color:#c8ddce;color:var(--primary-dark);font-weight:bold}
+.report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px;margin-top:13px}.report-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px;min-width:0}.report-card canvas{width:100%;height:auto;display:block;border-radius:11px;background:#f2f5f2}.report-card .report-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.report-card .report-actions .btn{flex:1}.report-kpis{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}.notification-settings{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.notify-toggle{display:flex;align-items:center;gap:9px;font-size:13px}.notify-toggle input{width:18px;height:18px;accent-color:var(--primary)}
+@media(max-width:720px){.report-kpis{grid-template-columns:1fr 1fr}.notification-settings{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="logo">⌂</div><div><b>خانه‌یار</b><small>مدیریت هوشمند منزل</small></div></div>
-  <nav class="nav" id="nav">
-    <button class="active" data-page="dashboard"><span class="ico">▦</span><span>داشبورد</span></button>
-    <button data-page="today"><span class="ico">✓</span><span>امروز</span></button>
-    <button data-page="periods"><span class="ico">◫</span><span>برنامه‌ها</span></button>
-    <button data-page="tasks"><span class="ico">☷</span><span>وظایف</span></button>
-    <button data-page="inventory"><span class="ico">▣</span><span>موجودی</span></button>
-    <button data-page="finance"><span class="ico">◉</span><span>مالی</span></button>
-    <button data-page="calendar"><span class="ico">□</span><span>تقویم</span></button>
-    <button data-page="history"><span class="ico">↺</span><span>گزارش‌ها</span></button>
-    <button data-page="settings"><span class="ico">⚙</span><span>تنظیمات</span></button>
-  </nav>
-  <div class="sidebar-bottom">
-    <button class="side-action" id="backupBtn">⇩ <span>پشتیبان‌گیری</span></button>
-    <button class="side-action" id="restoreBtn">⇧ <span>بازیابی اطلاعات</span></button>
-  </div>
-</aside>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">⌂</div><div><b>خانه‌یار</b><small>مدیریت ساده خانه و خانواده</small></div></div>
+    <nav class="nav" id="navigation">
+      <button class="active" data-page="home"><span class="ico">⌂</span><span>خانه</span></button>
+      <button data-page="tasks"><span class="ico">✓</span><span>وظایف</span></button>
+      <button data-page="family"><span class="ico">♧</span><span>اعضای خانواده</span></button>
+      <button data-page="shopping"><span class="ico">▣</span><span>موجودی و خرید</span></button>
+      <button data-page="money"><span class="ico">◉</span><span>هزینه‌ها</span></button>
+      <button data-page="calendar"><span class="ico">□</span><span>یادآورها</span></button>
+      <button data-page="reports"><span class="ico">▤</span><span>گزارش‌ها</span></button>
+      <button data-page="settings"><span class="ico">⚙</span><span>پشتیبان و تنظیمات</span></button>
+    </nav>
+    <div class="side-bottom">خانه‌یار برای همکاری بهتر اعضای خانواده طراحی شده است.<br>اطلاعات شما روی همین دستگاه نگهداری می‌شود.</div>
+  </aside>
 
-<main class="main">
-<header class="topbar">
-  <h1 id="pageTitle">داشبورد</h1>
-  <div class="top-actions">
-    <button class="iconbtn" id="globalSearchBtn" title="جست‌وجو">⌕</button>
-    <button class="iconbtn" id="themeBtn" title="حالت نمایش">◐</button>
-    <button class="btn" id="installBtn" title="نصب برنامه" style="display:none">⇩ نصب برنامه</button>
-    <button class="btn primary" id="quickAdd">＋ افزودن</button>
-  </div>
-</header>
+  <main class="main">
+    <header class="topbar">
+      <div><h1 id="pageTitle">خانه</h1><div class="subdate" id="todayLabel"></div></div>
+      <div class="top-actions">
+        <button class="btn secondary-action" id="backupTop">ذخیره پشتیبان</button>
+        <button class="btn primary" id="newTaskTop">＋ وظیفه جدید</button>
+      </div>
+    </header>
 
-<section class="content">
-<!-- Dashboard -->
-<div class="page active" id="page-dashboard">
-  <div class="hero">
-    <div><h2>بانوی خانه؛ قلب تپنده آرامش و نظم خانواده است.</h2><p id="heroText">کارهای مهم، برنامه‌ها و وضعیت منزل را در یک نگاه ببینید.</p></div>
-    <div class="hero-actions"><button class="btn" data-page-jump="today">کارهای امروز</button><button class="btn" id="reportBtn">گزارش تصویری</button></div>
-  </div>
-  <div class="grid g4" style="margin-top:16px">
-    <div class="card kpi"><div><div class="muted">کل وظایف فعال</div><strong id="kTotal">۰</strong></div><span class="badge">فعال</span></div>
-    <div class="card kpi"><div><div class="muted">انجام‌شده امروز</div><strong id="kDone">۰</strong></div><span class="badge">امروز</span></div>
-    <div class="card kpi"><div><div class="muted">در انتظار</div><strong id="kPending">۰</strong></div><span class="badge">نیازمند اقدام</span></div>
-    <div class="card kpi"><div><div class="muted">اقلام رو به اتمام</div><strong id="kLow">۰</strong></div><span class="badge">موجودی</span></div>
-  </div>
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3>سلامت کلی مدیریت منزل</h3><div class="muted" id="healthText">در حال محاسبه...</div></div><div class="ring" id="healthRing" style="--p:0%"><span id="healthPct">۰٪</span></div></div></div>
-    <div class="card"><h3>اقدام‌های پیشنهادی</h3><div id="suggestions"></div></div>
-  </div>
-  
-<div class="grid g2" style="margin-top:16px">
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-      <div><h3>امتیاز امروز</h3><div class="muted">بر پایه انجام وظایف امروز</div></div>
-      <strong id="todayScore" style="font-size:32px">۰</strong>
+    <div class="content">
+      <section class="page active" id="page-home">
+        <div class="welcome">
+          <div><h2><span aria-hidden="true" style="font-size:1.12em;margin-left:6px">🌿</span>بانوی خانه؛ قلب تپنده آرامش، نظم و مدیریت خانواده است.</h2><p id="welcomeText">کارها را ثبت کنید، به اعضای خانواده بسپارید و ببینید چه کارهایی انجام شده و چه کارهایی باقی مانده است.</p></div>
+          <div class="welcome-actions"><button class="btn" id="welcomeAddTask">＋ افزودن وظیفه</button><button class="btn" id="welcomeAddMember">＋ افزودن عضو خانواده</button></div>
+        </div>
+        <div class="grid stats">
+          <div class="stat"><div><div class="label">کارهای امروز</div><strong id="statToday">۰</strong></div><div class="symbol">☷</div></div>
+          <div class="stat"><div><div class="label">انجام‌شده</div><strong id="statDone">۰</strong></div><div class="symbol">✓</div></div>
+          <div class="stat"><div><div class="label">باقی‌مانده</div><strong id="statPending">۰</strong></div><div class="symbol">◷</div></div>
+          <div class="stat"><div><div class="label">بدون مسئول</div><strong id="statUnassigned">۰</strong></div><div class="symbol">!</div></div>
+        </div>
+        <div class="grid two-col">
+          <div class="card"><div class="section-head" style="margin:0 0 12px"><h3>کارهای امروز</h3><button class="btn small soft" data-go="tasks">همه وظایف</button></div><div class="progress"><i id="homeProgress" style="width:0%"></i></div><div class="progress-caption"><span id="homeProgressText">هنوز کاری ثبت نشده است.</span><span id="homeProgressPct">۰٪</span></div><div id="homeTaskList" class="task-list" style="margin-top:14px"></div></div>
+          <div class="card"><h3>تقسیم کار بین اعضا</h3><div id="homeFamilyList" class="member-list"></div><div id="homeNoFamily" class="empty" style="display:none"><div class="empty-icon">♧</div><b>هنوز عضوی اضافه نشده است</b>ابتدا اعضای خانواده را ثبت کنید تا هنگام افزودن وظیفه، مسئول آن‌ها را انتخاب کنید.<button class="btn primary small" style="margin-top:12px" data-go="family">ثبت اعضای خانواده</button></div></div>
+        </div>
+        <div class="section-head"><h3>یادآوری‌های مهم</h3><button class="btn small" data-go="calendar">مشاهده همه</button></div>
+        <div id="homeReminders"></div>
+        <div id="homeAlerts" style="margin-top:12px"></div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="section-head" style="margin-top:2px"><div><h2>فهرست وظایف</h2><div class="small-text" style="margin-top:5px">کارها را ثبت کنید و به یک یا چند عضو خانواده بسپارید.</div></div><button class="btn primary" id="addTaskPage">＋ وظیفه جدید</button></div>
+        <div class="toolbar"><input class="field search-field" id="taskSearch" placeholder="جست‌وجوی نام وظیفه..."><select class="field select-field" id="taskMemberFilter"><option value="">همه اعضا</option><option value="none">بدون مسئول</option></select><select class="field select-field" id="taskStatusFilter"><option value="all">همه وظایف</option><option value="open">باقی‌مانده</option><option value="done">انجام‌شده</option></select></div>
+        <div id="taskPageList" class="task-list"></div>
+      </section>
+
+      <section class="page" id="page-family">
+        <div class="section-head" style="margin-top:2px"><div><h2>اعضای خانواده</h2><div class="small-text" style="margin-top:5px">اعضا را یک‌بار ثبت کنید؛ سپس هنگام ساخت هر وظیفه، مسئول را مشخص کنید.</div></div><button class="btn primary" id="addMemberPage">＋ عضو جدید</button></div>
+        <div class="notice" style="margin-bottom:14px">می‌توانید یک وظیفه را به یک نفر یا چند نفر بسپارید. برای کارهایی که هنوز مسئول مشخصی ندارند، هیچ عضوی را انتخاب نکنید؛ این کارها در بخش «بدون مسئول» نمایش داده می‌شوند.</div>
+        <div id="familyPageList" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px"></div>
+      </section>
+
+      <section class="page" id="page-shopping">
+        <div class="section-head" style="margin-top:2px"><div><h2>موجودی و خرید خانه</h2><div class="small-text" style="margin-top:5px">کمبودها را زودتر ببینید و فهرست خریدتان را مرتب نگه دارید.</div></div><button class="btn primary" id="addItemPage">＋ افزودن قلم</button></div>
+        <div class="grid stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div><div class="label">همه اقلام</div><strong id="itemTotal">۰</strong></div><div class="symbol">▣</div></div><div class="stat"><div><div class="label">نیازمند خرید</div><strong id="itemLow">۰</strong></div><div class="symbol">🛒</div></div><div class="stat"><div><div class="label">نزدیک انقضا</div><strong id="itemExpiry">۰</strong></div><div class="symbol">◷</div></div></div>
+        <div class="toolbar"><input class="field search-field" id="itemSearch" placeholder="جست‌وجوی قلم..."><select class="field select-field" id="itemFilter"><option value="all">همه اقلام</option><option value="low">نیازمند خرید</option><option value="expiry">نزدیک انقضا</option></select></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>نام قلم</th><th>دسته</th><th>موجودی</th><th>حداقل لازم</th><th>انقضا</th><th>وضعیت</th><th>مدیریت</th></tr></thead><tbody id="itemTable"></tbody></table></div>
+      </section>
+
+      <section class="page" id="page-money">
+        <div class="section-head" style="margin-top:2px"><div><h2>هزینه‌های خانه</h2><div class="small-text" style="margin-top:5px">مخارج را ثبت کنید تا جمع هزینه‌های ماه را ببینید.</div></div><button class="btn primary" id="addExpensePage">＋ ثبت هزینه</button></div>
+        <div class="grid stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div><div class="label">هزینه این ماه</div><strong id="monthTotal" style="font-size:21px">۰</strong></div><div class="symbol">◉</div></div><div class="stat"><div><div class="label">هزینه امروز</div><strong id="dayTotal" style="font-size:21px">۰</strong></div><div class="symbol">ت</div></div><div class="stat"><div><div class="label">تعداد ثبت‌ها</div><strong id="expenseTotal">۰</strong></div><div class="symbol">≡</div></div></div>
+        <div class="card" style="margin-top:15px"><h3>فهرست هزینه‌ها</h3><div class="table-wrap"><table class="table"><thead><tr><th>عنوان</th><th>دسته</th><th>مبلغ</th><th>تاریخ</th><th>مدیریت</th></tr></thead><tbody id="expenseTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="section-head" style="margin-top:2px"><div><h2>یادآورها و قرارها</h2><div class="small-text" style="margin-top:5px">قرارها، مناسبت‌ها، موعدها و کارهایی که نباید فراموش شوند.</div></div><button class="btn primary" id="addEventPage">＋ یادآور جدید</button></div>
+        <div id="eventList" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:11px"></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="section-head" style="margin-top:2px"><div><h2>گزارش‌های عملکرد خانواده</h2><div class="small-text" style="margin-top:5px">گزارش روزانه، هفتگی، ماهانه و سالانه را به شکل تصویر ذخیره یا ارسال کنید.</div></div><button class="btn primary" id="makeReportButton">＋ ساخت گزارش تصویری</button></div>
+        <div class="report-tabs" id="reportPeriodTabs"><button class="btn active" data-report-period="daily">روزانه</button><button class="btn" data-report-period="weekly">هفتگی</button><button class="btn" data-report-period="monthly">ماهانه</button><button class="btn" data-report-period="yearly">سالانه</button></div>
+        <div class="grid report-kpis">
+          <div class="stat"><div><div class="label">دفعات انجام وظیفه</div><strong id="reportDoneCount">۰</strong></div><div class="symbol">✓</div></div>
+          <div class="stat"><div><div class="label">امتیاز کسب‌شده</div><strong id="reportPoints">۰</strong></div><div class="symbol">★</div></div>
+          <div class="stat"><div><div class="label">اعضای امتیازگیرنده</div><strong id="reportMembers">۰</strong></div><div class="symbol">♧</div></div>
+        </div>
+        <div class="card" style="margin-top:14px"><h3>امتیاز اعضای خانواده در این بازه</h3><div id="reportRanking" class="member-list"></div></div>
+        <div class="section-head"><h3>گزارش‌های تصویری ذخیره‌شده</h3><span class="small-text" id="reportSavedCount"></span></div>
+        <div class="report-grid" id="reportGrid"></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-head" style="margin-top:2px"><div><h2>پشتیبان و تنظیمات</h2><div class="small-text" style="margin-top:5px">برای جلوگیری از ازدست‌رفتن اطلاعات، هر چند وقت یک‌بار پشتیبان بگیرید.</div></div></div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>اعلان‌های زمان‌بندی‌شده</h3>
+          <div class="notification-settings">
+            <div>
+              <label class="notify-toggle"><input type="checkbox" id="notifyEnabled"><span>یادآوری روزانه و اعلان یادآورهای زمان‌دار فعال باشد</span></label>
+              <div class="help" style="margin-top:8px">در ساعت انتخاب‌شده، مرور کارهای روز به شما یادآوری می‌شود. یادآورهایی که تاریخ و ساعت دارند نیز در زمان مقرر اعلان می‌دهند.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><label class="form-label" style="margin:0">ساعت یادآوری روزانه<input class="field" type="time" id="notifyTime" value="20:00" style="margin-top:5px;min-width:140px"></label><button class="btn primary" id="saveNotifySettings">ذخیره تنظیمات اعلان</button></div>
+          </div>
+          <div class="notice" id="notifyStatus" style="margin-top:12px">وضعیت اعلان‌ها بررسی نشده است.</div>
+          <p class="footer-note">برای دریافت اعلان، اجازه اعلان‌های مرورگر را صادر کنید. یادآوری‌های این نسخه زمانی اجرا می‌شوند که صفحه خانه‌یار در مرورگر باز باشد؛ با بسته بودن کامل مرورگر، اجرای اعلان تضمین‌شده نیست.</p>
+        </div>
+        <div class="grid settings-grid">
+          <div class="card"><h3>ذخیره پشتیبان</h3><p class="muted" style="font-size:12px;line-height:2">یک فایل شامل اعضای خانواده، وظایف، امتیازها، سوابق انجام، گزارش‌های تصویری، موجودی، هزینه‌ها و تنظیمات اعلان ذخیره می‌شود.</p><button class="btn primary" id="backupButton">ذخیره فایل پشتیبان</button></div>
+          <div class="card"><h3>بازیابی اطلاعات</h3><p class="muted" style="font-size:12px;line-height:2">با انتخاب فایل پشتیبان قبلی، اطلاعات برنامه بازیابی می‌شود.</p><button class="btn" id="restoreButton">انتخاب فایل پشتیبان</button><input type="file" id="restoreInput" accept=".json,application/json" hidden></div>
+          <div class="card"><h3>خروجی فهرست وظایف</h3><p class="muted" style="font-size:12px;line-height:2">فهرست وظایف و مسئول هرکدام را در قالب فایل CSV ذخیره کنید.</p><button class="btn" id="exportTasks">دریافت فهرست وظایف</button></div>
+          <div class="card"><h3>پاک‌سازی اطلاعات</h3><p class="muted" style="font-size:12px;line-height:2">این گزینه همه اطلاعات ذخیره‌شده در همین مرورگر را پاک می‌کند. قبل از آن پشتیبان بگیرید.</p><button class="btn danger" id="resetButton">پاک‌کردن همه اطلاعات</button></div>
+        </div>
+        <div class="notice" style="margin-top:14px"><b>نکته درباره نگهداری اطلاعات:</b> اطلاعات این نسخه در مرورگر همین دستگاه ذخیره می‌شود و به‌طور خودکار بین تلفن همراه و رایانه همگام‌سازی نمی‌شود. برای انتقال اطلاعات به دستگاه دیگر، فایل پشتیبان بگیرید و در دستگاه مقصد بازیابی کنید. پاک‌کردن داده‌های مرورگر ممکن است اطلاعات برنامه را حذف کند.</div>
+        <p class="footer-note">نسخه مستقل خانه‌یار برای اجرا با مرورگر طراحی شده است. برای استفاده معمولی، فایل را باز کنید و اطلاعات را در همان مرورگر نگهداری کنید.</p>
+      </section>
     </div>
-    <div class="progress" style="margin-top:12px"><i id="todayScoreBar" style="width:0%"></i></div>
-  </div>
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-      <div><h3>اعضای خانواده</h3><div class="muted">مسئولیت‌های تقسیم‌شده</div></div>
-      <strong id="familyCount" style="font-size:26px">۰</strong>
-    </div>
-    <div id="familyMini" class="muted" style="margin-top:10px">هنوز عضوی ثبت نشده است.</div>
-  </div>
+  </main>
 </div>
 
-<div class="section-title"><h3>وضعیت بخش‌ها</h3><span class="muted">نمای کلی، بدون شلوغی</span></div>
-  <div class="grid g4 category" id="categoryOverview"></div>
-  <div class="section-title"><h3>دسترسی سریع</h3></div>
-  <div class="quick">
-    <button data-page-jump="today">✓<b>کارهای امروز</b><small class="muted">تمرکز روزانه</small></button>
-    <button data-page-jump="inventory">▣<b>موجودی خانه</b><small class="muted">اقلام و کمبودها</small></button>
-    <button data-page-jump="finance">◉<b>هزینه‌ها</b><small class="muted">ثبت و گزارش</small></button>
-    <button data-page-jump="calendar">□<b>تقویم</b><small class="muted">رویدادها</small></button>
-    <button data-page-jump="history">↺<b>گزارش تصویری</b><small class="muted">روز/هفته/ماه</small></button>
-  </div>
-</div>
-
-<!-- Today -->
-<div class="page" id="page-today">
-  <div class="section-title"><div><h3>امروز</h3><div class="muted" id="todayDate"></div></div><button class="btn primary" id="addToday">＋ وظیفه امروز</button></div>
-  <div class="tabs" id="todayFilters"><button class="tab active" data-filter="all">همه</button><button class="tab" data-filter="open">باقی‌مانده</button><button class="tab" data-filter="done">انجام‌شده</button></div>
-  <div class="card" style="margin-top:12px"><div class="progress"><i id="todayProgress" style="width:0%"></i></div><div class="muted" id="todayProgressText" style="margin-top:8px"></div></div>
-  <div class="task-report-bar" id="todayActionsTop">
-  <button class="btn primary" id="saveTodayReportTop">ثبت و ساخت فلش‌کارت</button>
-  <button class="btn" id="shareTodayReportTop">ارسال تصویر فلش‌کارت</button>
-</div>
-<div style="margin-top:12px" id="todayTasks"></div>
-<div class="task-report-bar" id="todayActionsBottom">
-  <button class="btn primary" id="saveTodayReportBottom">ثبت و ساخت فلش‌کارت</button>
-  <button class="btn" id="shareTodayReportBottom">ارسال تصویر فلش‌کارت</button>
-</div>
-</div>
-
-<!-- Periods -->
-<div class="page" id="page-periods">
-  <div class="section-title"><div><h3>برنامه‌ریزی دوره‌ای</h3><div class="muted">وظایف روزانه، هفتگی، ماهانه و سالانه جدا از هم</div></div><button class="btn primary" id="addPeriodTask">＋ وظیفه دوره‌ای</button></div>
-  <div class="tabs" id="periodTabs"><button class="tab active" data-period="daily">روزانه</button><button class="tab" data-period="weekly">هفتگی</button><button class="tab" data-period="monthly">ماهانه</button><button class="tab" data-period="yearly">سالانه</button></div>
-  <div class="grid g2" style="margin-top:14px"><div class="card"><h3 id="periodTitle">وظایف روزانه</h3><div class="task-report-bar" id="periodActionsTop">
-  <button class="btn primary" id="savePeriodReportTop">ثبت و ساخت فلش‌کارت</button>
-  <button class="btn" id="sharePeriodReportTop">ارسال تصویر فلش‌کارت</button>
-</div>
-<div id="periodTasks"></div>
-<div class="task-report-bar" id="periodActionsBottom">
-  <button class="btn primary" id="savePeriodReportBottom">ثبت و ساخت فلش‌کارت</button>
-  <button class="btn" id="sharePeriodReportBottom">ارسال تصویر فلش‌کارت</button>
-</div></div><div class="card"><h3>راهنمای اجرای دوره</h3><div class="notice">این بخش برای کارهایی است که تکرارپذیرند. با انجام هر مورد، سابقه همان روز ثبت می‌شود و برای گزارش‌های بعدی قابل استفاده است.</div><div style="margin-top:14px" id="periodStats"></div></div></div>
-</div>
-
-<!-- Tasks -->
-<div class="page" id="page-tasks">
-  <div class="section-title"><div><h3>مرکز وظایف</h3><div class="muted">جست‌وجو، فیلتر، اولویت و مدیریت کامل</div></div><button class="btn primary" id="addTask">＋ وظیفه جدید</button></div>
-  <div class="toolbar"><input class="field search" id="taskSearch" placeholder="جست‌وجوی وظیفه، دسته یا زیرموضوع..."><select class="field" id="taskCat" style="max-width:200px"><option value="">همه دسته‌ها</option></select><select class="field" id="taskPeriod" style="max-width:170px"><option value="">همه دوره‌ها</option><option value="daily">روزانه</option><option value="weekly">هفتگی</option><option value="monthly">ماهانه</option><option value="yearly">سالانه</option></select></div>
-  <div class="task-report-bar" id="allTaskActionsTop">
-  <button class="btn primary" id="saveAllTaskReportTop">ثبت و ساخت فلش‌کارت</button>
-  <button class="btn" id="shareAllTaskReportTop">ارسال تصویر فلش‌کارت</button>
-</div>
-<div id="taskList"></div>
-<div class="task-report-bar" id="allTaskActionsBottom">
-  <button class="btn primary" id="saveAllTaskReportBottom">ثبت و ساخت فلش‌کارت</button>
-  <button class="btn" id="shareAllTaskReportBottom">ارسال تصویر فلش‌کارت</button>
-</div>
-</div>
-
-<!-- Inventory -->
-<div class="page" id="page-inventory">
-  <div class="section-title"><div><h3>موجودی خانه</h3><div class="muted">کنترل مواد غذایی و اقلام مصرفی</div></div><button class="btn primary" id="addItem">＋ قلم جدید</button></div>
-  <div class="grid g3">
-    <div class="card kpi"><div><div class="muted">کل اقلام</div><strong id="invTotal">۰</strong></div></div>
-    <div class="card kpi"><div><div class="muted">رو به اتمام</div><strong id="invLow">۰</strong></div></div>
-    <div class="card kpi"><div><div class="muted">منقضی/نزدیک انقضا</div><strong id="invExpire">۰</strong></div></div>
-  </div>
-  <div class="toolbar"><input class="field search" id="invSearch" placeholder="جست‌وجوی قلم..."><select class="field" id="invFilter" style="max-width:190px"><option value="">همه</option><option value="low">رو به اتمام</option><option value="expire">نزدیک انقضا</option></select></div>
-  <div class="table-wrap"><table class="table"><thead><tr><th>قلم</th><th>دسته</th><th>موجودی</th><th>حداقل</th><th>انقضا</th><th>وضعیت</th><th></th></tr></thead><tbody id="inventoryTable"></tbody></table></div>
-</div>
-
-<!-- Finance -->
-<div class="page" id="page-finance">
-  <div class="section-title"><div><h3>مالی و هزینه‌های منزل</h3><div class="muted">ثبت هزینه‌ها و دیدن روند مصرف</div></div><button class="btn primary" id="addExpense">＋ هزینه جدید</button></div>
-  <div class="grid g3">
-    <div class="card kpi"><div><div class="muted">هزینه این ماه</div><strong id="monthExpense">۰</strong></div></div>
-    <div class="card kpi"><div><div class="muted">هزینه امروز</div><strong id="todayExpense">۰</strong></div></div>
-    <div class="card kpi"><div><div class="muted">تعداد ثبت‌ها</div><strong id="expenseCount">۰</strong></div></div>
-  </div>
-  <div class="card" style="margin-top:16px"><h3>هزینه‌ها</h3><div class="table-wrap"><table class="table"><thead><tr><th>عنوان</th><th>دسته</th><th>مبلغ</th><th>تاریخ</th><th></th></tr></thead><tbody id="expenseTable"></tbody></table></div></div>
-</div>
-
-<!-- Calendar -->
-<div class="page" id="page-calendar">
-  <div class="section-title"><div><h3>تقویم خانه</h3><div class="muted">رویدادها، قرارها و مناسبت‌ها</div></div><button class="btn primary" id="addEvent">＋ رویداد</button></div>
-  <div class="grid g2"><div class="card"><h3>رویدادهای پیش‌رو</h3><div class="timeline" id="eventList"></div></div><div class="card"><h3>یادداشت سریع</h3><textarea class="field" id="quickNote" placeholder="یادداشت، خرید، ایده یا موضوعی که نباید فراموش شود..."></textarea><button class="btn primary" style="margin-top:10px" id="saveQuickNote">ذخیره یادداشت</button><div id="noteList" style="margin-top:12px"></div></div></div>
-</div>
-
-<!-- History -->
-<div class="page" id="page-history">
-  <div class="section-title"><div><h3>تاریخچه و گزارش تصویری</h3><div class="muted">ساخت فلش‌کارت قابل ارسال برای هر بازه</div></div><button class="btn primary" id="makeReport">＋ ساخت گزارش</button></div>
-  <div class="tabs" id="historyTabs"><button class="tab active" data-hperiod="daily">روزانه</button><button class="tab" data-hperiod="weekly">هفتگی</button><button class="tab" data-hperiod="monthly">ماهانه</button><button class="tab" data-hperiod="yearly">سالانه</button></div>
-  <div class="toolbar"><button class="btn" id="shareLatest">ارسال آخرین گزارش</button><button class="btn" id="downloadAllReports">ذخیره گزارش‌ها</button><button class="btn" id="clearHistory">پاک‌سازی تاریخچه</button></div>
-  <div class="flash-grid" id="flashGrid"></div>
-</div>
-
-<!-- Settings -->
-<div class="page" id="page-settings">
-<div class="card" style="margin-top:14px">
-  <div class="section-title" style="margin:0 0 10px"><div><h3>اعضای خانواده و تقسیم مسئولیت</h3><div class="muted">برای هر عضو، مسئولیت‌های مشخص تعریف کنید.</div></div><button class="btn primary" id="addFamily">＋ عضو</button></div>
-  <div id="familyList"></div>
-</div>
-<div class="card" style="margin-top:14px">
-  <div class="section-title" style="margin:0 0 10px"><div><h3>یادآوری‌ها و اعلان‌ها</h3><div class="muted">یادآوری روزانه برای بررسی کارهای امروز.</div></div><button class="btn" id="notifyBtn">فعال‌سازی اعلان</button></div>
-  <div class="toolbar">
-    <label class="muted">ساعت یادآوری <input class="field" id="notifyTime" type="time" value="20:00" style="width:150px"></label>
-    <button class="btn primary" id="saveNotify">ذخیره یادآوری</button>
-  </div>
-  <div id="notifyStatus" class="notice">اعلان‌ها هنوز تنظیم نشده‌اند.</div>
-</div>
-
-  <div class="section-title"><div><h3>تنظیمات و داده‌ها</h3><div class="muted">کنترل کامل اطلاعات و ظاهر برنامه</div></div></div>
-  <div class="grid g2">
-    <div class="card"><h3>پشتیبان‌گیری</h3><p class="muted">تمام وظایف، تاریخچه، موجودی، هزینه‌ها، رویدادها و تنظیمات در یک فایل JSON ذخیره می‌شود.</p><button class="btn primary" id="backupBtn2">ذخیره پشتیبان با انتخاب محل</button></div>
-    <div class="card"><h3>بازیابی</h3><p class="muted">یک فایل پشتیبان خانه‌یار را انتخاب کنید تا اطلاعات آن جایگزین اطلاعات فعلی شود.</p><button class="btn" id="restoreBtn2">انتخاب فایل پشتیبان</button></div>
-    <div class="card"><h3>نصب به‌صورت برنامه</h3>
-<p class="muted">خانه‌یار به‌صورت PWA طراحی شده و در Chrome/Edge روی Android و Windows قابل نصب است؛ نصب واقعی نیازمند اجرای برنامه از HTTPS یا localhost است.</p>
-<button class="btn primary" id="installSettings">نصب خانه‌یار</button><button class="btn" id="installGuide">راهنمای نصب</button>
-</div>
-<div class="card"><h3>نمایش</h3><div class="toolbar"><button class="btn" id="themeLight">روشن</button><button class="btn" id="themeDark">تیره</button><button class="btn" id="themeAuto">خودکار</button></div></div>
-    <div class="card"><h3>مدیریت داده‌ها</h3><div class="toolbar"><button class="btn" id="exportCsv">خروجی CSV وظایف</button><button class="btn danger" id="resetData">بازنشانی اطلاعات</button></div></div>
-  </div>
-</div>
-</section>
-</main>
-</div>
-
-<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><b id="modalTitle">فرم</b><button class="iconbtn" id="modalClose">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div></div>
-<div class="toast" id="toast"></div>
-<input type="file" id="restoreInput" accept=".json,application/json" hidden>
+<div class="modal-back" id="modalBack" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><b id="modalTitle">فرم</b><button class="close-btn" id="modalClose" aria-label="بستن">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-const en=s=>String(s).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const todayISO=()=>new Date().toISOString().slice(0,10);
-const fmtMoney=n=>fa(Number(n||0).toLocaleString("en-US"))+" تومان";
-const fmtDate=s=>{if(!s)return"—";let [y,m,d]=s.split("-");return fa(`${y}/${m}/${d}`)};
-const daysFromToday=s=>{if(!s)return 9999;return Math.ceil((new Date(s)-new Date(todayISO()))/86400000)};
-const cats=["خانه‌داری","همسرداری","فرزندداری","مدیریت شخصی"];
-const seedTasks=[
-["خانه‌داری","بهداشت محیطی منزل","بهداشت ظاهری","daily"],["خانه‌داری","بهداشت محیطی منزل","بهداشت عمقی","weekly"],
-["خانه‌داری","بهداشت تغذیه‌ای خانواده","سالم، مفید، مغذی، طبیعی","daily"],["خانه‌داری","حفظ و نگهداری از لوازم و وسایل زندگی","بازبینی و نگهداری","monthly"],
-["خانه‌داری","کنترل موجودی مواد غذایی","تهیه لیست کمبودها","weekly"],["خانه‌داری","کنترل انقضای مواد غذایی موجود","اولویت‌بندی استفاده","weekly"],
-["خانه‌داری","تهیه لیست نیازمندی‌های زندگی","نیازهای روزانه","daily"],["خانه‌داری","تهیه لیست نیازمندی‌های زندگی","نیازهای هفتگی","weekly"],
-["خانه‌داری","تهیه لیست نیازمندی‌های زندگی","نیازهای ماهانه","monthly"],["خانه‌داری","تهیه لیست نیازمندی‌های زندگی","نیازهای سالانه","yearly"],
-["خانه‌داری","برقراری مقررات نظم و انضباط و بهداشت در زندگی","نظارت و اجرای مقررات","weekly"],
-["خانه‌داری","برنامه‌ریزی ارتباطات اجتماعی","دوستان، اقوام، همسایه‌ها","weekly"],["خانه‌داری","برنامه‌ریزی تفریحات","مسافرت، پارک، غذای بیرون، کوه، ورزش","monthly"],
-["خانه‌داری","برنامه‌ریزی حفظ و افزایش معنویت و امور مذهبی","مسجد، هیئت، دعا، زیارات و مناسبت‌ها","weekly"],
-["همسرداری","تمکین","جنسی و غیرجنسی","daily"],["همسرداری","کنترل نظافت و آراستگی همسر","صورت، مو، محاسن، لباس، کفش","weekly"],
-["همسرداری","آراستگی ظاهری و سلامت جسمی و روحی مقابل همسر","استحمام، آرایش، لباس","daily"],
-["همسرداری","اقدامات مناسب در مقابل خستگی روحی و جسمی همسر","مهر و محبت، توجه، سکوت، کمک و مشورت","daily"],
-["همسرداری","همراهی اقتصادی و مالی","قناعت، عدم اسراف، نگهداری","weekly"],["همسرداری","حمایت از همسر در حضور یا غیاب او","فرزندان، دوستان، اقوام","weekly"],
-["همسرداری","جانشین همسر در مواقع عدم حضور","اجرای سیاست‌های مورد توافق","asneeded"],
-["فرزندداری","تربیت","مذهبی، جسمی، روحی، اعتقادی، نظم، اجتماعی","weekly"],
-["فرزندداری","بهداشت جسمی و روانی","استحمام، خواب، خوراک، استراحت، بازی، تفریح","daily"],
-["فرزندداری","رشد جسمی","تغذیه و درمان بیماری‌ها","weekly"],
-["فرزندداری","امورات آموزشی و مدرسه","حضور، تکالیف، عملکرد و نمره‌ها","weekly"],
-["مدیریت شخصی","سلامت فکری، جسمی و روحی","ورزش، رژیم غذایی، قرآن، ادعیه، مطالعه","daily"],
-["مدیریت شخصی","روابط اجتماعی","دوستان، اقوام، پایگاه، کانون‌ها، مسجد، جمکران","weekly"],
-["مدیریت شخصی","آراستگی و بهداشت و زیبایی","رسیدگی شخصی","daily"],
-["مدیریت شخصی","آموزش و دوره‌های مختلف","تحصیل، دوزندگی، آشپزی، آرایشگری و...","monthly"]
-];
-const periodNames={daily:"روزانه",weekly:"هفتگی",monthly:"ماهانه",yearly:"سالانه",asneeded:"موردی"};
-const defaultState={
- tasks:seedTasks.map(x=>({id:uid(),category:x[0],group:x[1],title:x[2],period:x[3],priority:"normal",active:true,doneDates:[]})),
- inventory:[
-  {id:uid(),name:"برنج",category:"مواد غذایی",qty:2,min:1,unit:"کیسه",expiry:"2026-10-20"},
-  {id:uid(),name:"روغن",category:"مواد غذایی",qty:1,min:2,unit:"بطری",expiry:"2026-11-05"},
-  {id:uid(),name:"مایع ظرفشویی",category:"بهداشت منزل",qty:1,min:1,unit:"بطری",expiry:""},
- ],
- expenses:[],events:[],notes:[],history:[],family:[],settings:{theme:"light",notifyEnabled:false,notifyTime:"20:00"}
+'use strict';
+const STORE_KEY='khanehyar_simple_v2';
+const LEGACY_KEY='khanehyar_v5';
+const CATEGORIES=['خانه‌داری','آشپزی','خرید','فرزندان','رسیدگی شخصی','سایر'];
+const REPEAT={once:'فقط یک‌بار',daily:'هر روز',weekly:'هر هفته',monthly:'هر ماه',yearly:'هر سال'};
+const PAGE_NAMES={home:'خانه',tasks:'وظایف',family:'اعضای خانواده',shopping:'موجودی و خرید',money:'هزینه‌ها',calendar:'یادآورها',reports:'گزارش‌ها',settings:'پشتیبان و تنظیمات'};
+const PRIORITY={low:'کم',medium:'متوسط',high:'زیاد'};
+const COLORS=['#e5f0e7','#e8edf7','#f7eee2','#f7e9e8','#eee9f6','#e5f1f1'];
+const $=s=>document.querySelector(s);
+const fa=n=>String(n??0).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+const en=s=>String(s??'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const localISO=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const todayISO=()=>localISO();
+const parseISO=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d,12,0,0)};
+// Dates are stored internally as Gregorian ISO for reliable sorting and calculations,
+// but every date shown or entered by the user is Persian (Jalali), in the visual order year/month/day.
+const persianCalendar=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+function jalaliPartsFromISO(s){
+  if(!s)return null;
+  const match=String(s).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!match)return null;
+  const [,gy,gm,gd]=match.map(Number);
+  const parts=persianCalendar.formatToParts(new Date(Date.UTC(gy,gm-1,gd,12)));
+  const result={};for(const part of parts)if(['year','month','day'].includes(part.type))result[part.type]=Number(part.value);
+  return result;
+}
+function jalaliInputValue(s){
+  const p=jalaliPartsFromISO(s);
+  // The visual order is intentionally year / month / day; month remains in the middle.
+  return p?`${fa(p.year)}/${fa(String(p.month).padStart(2,'0'))}/${fa(String(p.day).padStart(2,'0'))}`:'';
+}
+const dateFa=s=>{
+  const p=jalaliPartsFromISO(s);
+  return p?`\u2066${fa(p.year)}/${fa(String(p.month).padStart(2,'0'))}/${fa(String(p.day).padStart(2,'0'))}\u2069`:'—';
 };
-let state=loadState(), currentPage="dashboard", currentPeriod="daily", currentHistory="daily", todayFilter="all";
-
-function loadState(){try{const x=JSON.parse(localStorage.getItem("khanehyar_v5"));return x?mergeState(x):structuredClone(defaultState)}catch{return structuredClone(defaultState)}}
-function mergeState(x){return Object.assign(structuredClone(defaultState),x,{settings:Object.assign({},defaultState.settings,x.settings||{})})}
-function save(){localStorage.setItem("khanehyar_v5",JSON.stringify(state));}
-function toast(s){const e=document.getElementById("toast");e.textContent=s;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2400)}
-function activeTasks(){return state.tasks.filter(t=>t.active)}
-function isDone(t,date=todayISO()){return (t.doneDates||[]).includes(date)}
-function markDone(t){const d=todayISO();t.doneDates=t.doneDates||[];if(t.doneDates.includes(d))t.doneDates=t.doneDates.filter(x=>x!==d);else t.doneDates.push(d);save();renderAll()}
-function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
-
-function nav(page){
- currentPage=page;
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.getElementById("page-"+page).classList.add("active");
- document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
- const names={dashboard:"داشبورد",today:"امروز",periods:"برنامه‌ها",tasks:"وظایف",inventory:"موجودی خانه",finance:"مالی",calendar:"تقویم",history:"گزارش‌ها",settings:"تنظیمات"};
- document.getElementById("pageTitle").textContent=names[page];
- renderAll();
+function jalaliToISO(value){
+  const normalized=en(String(value??'').trim()).replace(/[.\-]/g,'/').replace(/\s+/g,'');
+  const match=normalized.match(/^(\d{1,4})\/(\d{1,2})\/(\d{1,4})$/);if(!match)return '';
+  // Prefer the current display format (year/month/day). Also accept the former
+  // day/month/year entry format so existing habits and pasted dates still work.
+  let year,month,day;
+  if(match[1].length===4){year=Number(match[1]);month=Number(match[2]);day=Number(match[3]);}
+  else if(match[3].length===4){day=Number(match[1]);month=Number(match[2]);year=Number(match[3]);}
+  else return '';
+  if(day<1||day>31||month<1||month>12||year<1000||year>1600)return '';
+  // The Persian year begins around March 20/21. Scan this 12-month window
+  // using the browser's built-in Persian calendar to avoid an external library.
+  const cursor=new Date(Date.UTC(year+621,2,18,12));
+  for(let i=0;i<371;i++){
+    const parts=persianCalendar.formatToParts(cursor);let y=0,m=0,d=0;
+    for(const part of parts){if(part.type==='year')y=Number(part.value);else if(part.type==='month')m=Number(part.value);else if(part.type==='day')d=Number(part.value);}
+    if(y===year&&m===month&&d===day){return `${cursor.getUTCFullYear()}-${String(cursor.getUTCMonth()+1).padStart(2,'0')}-${String(cursor.getUTCDate()).padStart(2,'0')}`;}
+    cursor.setUTCDate(cursor.getUTCDate()+1);
+  }
+  return '';
 }
-document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>nav(b.dataset.page));
-document.addEventListener("click",e=>{const b=e.target.closest("[data-page-jump]");if(b)nav(b.dataset.pageJump)});
-
-function taskHtml(t){
- const done=isDone(t), p=periodNames[t.period]||t.period;
- return `<div class="task ${done?"done":""}">
-  <button class="check" data-done="${t.id}">${done?"✓":""}</button>
-  <div class="task-body"><div class="task-title">${esc(t.title)}</div><div class="task-meta">${esc(t.category)} · ${esc(t.group)} · ${p}${t.priority==="high"?" · <span class='danger-txt'>مهم</span>":""}</div></div>
-  <div class="task-actions"><button class="mini" data-edit-task="${t.id}">ویرایش</button><button class="mini" data-delete-task="${t.id}">حذف</button></div>
- </div>`;
+function readJalaliDate(selector,{optional=false}={}){
+  const raw=$(selector).value.trim();if(!raw&&optional)return '';
+  return jalaliToISO(raw);
 }
-document.addEventListener("click",e=>{
- const d=e.target.closest("[data-done]");if(d){const t=state.tasks.find(x=>x.id===d.dataset.done);if(t)markDone(t)}
- const ed=e.target.closest("[data-edit-task]");if(ed)openTaskModal(state.tasks.find(x=>x.id===ed.dataset.editTask));
- const de=e.target.closest("[data-delete-task]");if(de&&confirm("این وظیفه حذف شود؟")){state.tasks=state.tasks.filter(x=>x.id!==de.dataset.deleteTask);save();renderAll()}
-});
+const jalaliDateHelp='تاریخ را به شکل سال/ماه/روز شمسی وارد کنید؛ مانند ۱۴۰۵/۰۹/۲۰.';
+const money=n=>fa(Number(n||0).toLocaleString('en-US'))+' تومان';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const daysBetween=(a,b)=>Math.round((parseISO(b)-parseISO(a))/86400000);
+const newState=()=>({version:3,tasks:[],family:[],inventory:[],expenses:[],events:[],completions:[],reports:[],settings:{notifyEnabled:false,notifyTime:'20:00',lastDailyNotified:'',notifiedEventKeys:[]}});
+let state=newState();
+let currentPage='home';
+let taskView={search:'',member:'',status:'all'};
+let currentReportPeriod='daily';
+let toastTimer,notificationTimer;
 
-function renderDashboard(){
- const ts=activeTasks(), done=ts.filter(t=>isDone(t)).length, pending=ts.length-done;
- document.getElementById("kTotal").textContent=fa(ts.length);document.getElementById("kDone").textContent=fa(done);document.getElementById("kPending").textContent=fa(pending);
- const low=state.inventory.filter(i=>Number(i.qty)<=Number(i.min)).length;document.getElementById("kLow").textContent=fa(low);
- const pct=ts.length?Math.round(done/ts.length*100):100;
- document.getElementById("healthPct").textContent=fa(pct)+"٪";document.getElementById("healthRing").style.setProperty("--p",pct+"%");
- document.getElementById("healthText").textContent=pct>=80?"وضعیت بسیار خوب":pct>=55?"وضعیت قابل قبول":"نیازمند توجه بیشتر";
- document.getElementById("heroText").textContent=`امروز ${fa(done)} مورد انجام شده و ${fa(pending)} مورد باقی مانده است.`;
- const box=document.getElementById("categoryOverview");box.innerHTML=cats.map(c=>{const a=ts.filter(t=>t.category===c),d=a.filter(t=>isDone(t)).length,p=a.length?Math.round(d/a.length*100):100;return `<div class="card"><div class="cathead"><b>${c}</b><span class="muted">${fa(d)}/${fa(a.length)}</span></div><div class="progress"><i style="width:${p}%"></i></div><small class="muted">${fa(p)}٪ تکمیل</small></div>`}).join("");
- const sug=[];if(low)sug.push(`موجودی ${fa(low)} قلم به حداقل رسیده است.`);if(pending)sug.push(`${fa(Math.min(pending,5))} وظیفه باقی‌مانده را امروز اولویت‌بندی کنید.`);if(!state.expenses.length)sug.push("برای داشتن گزارش مالی، اولین هزینه را ثبت کنید.");if(!sug.length)sug.push("وضعیت کلی مطلوب است؛ همین روند را حفظ کنید.");
- document.getElementById("suggestions").innerHTML=sug.map(x=>`<div class="notice" style="margin-bottom:8px">${x}</div>`).join("");
+function normalizeState(raw){
+  const base=newState();
+  if(!raw||typeof raw!=='object')return base;
+  const arr=(v)=>Array.isArray(v)?v:[];
+  base.family=arr(raw.family).filter(x=>x&&x.id&&x.name).map(x=>({id:String(x.id),name:String(x.name),role:String(x.role||'عضو خانواده')}));
+  base.tasks=arr(raw.tasks).filter(x=>x&&x.title).map(t=>{
+    const oldAssignee=t.assignee?String(t.assignee):'';
+    let ids=Array.isArray(t.assigneeIds)?t.assigneeIds.map(String):oldAssignee?[oldAssignee]:[];
+    ids=ids.filter(id=>base.family.some(m=>m.id===id));
+    const rep=['once','daily','weekly','monthly','yearly'].includes(t.repeat)?t.repeat:({daily:'daily',weekly:'weekly',monthly:'monthly',yearly:'yearly',asneeded:'once'}[t.period]||'once');
+    const createdAt=t.createdAt||todayISO();
+    const anchorDate=t.startDate||createdAt;
+    const dueDate=rep==='once'?(t.dueDate||t.startDate||todayISO()):'';
+    return {id:String(t.id||uid()),title:String(t.title),category:String(t.category||'سایر'),note:String(t.note||''),assigneeIds:ids,repeat:rep,startDate:anchorDate,dueDate,priority:['low','medium','high'].includes(t.priority)?t.priority:(t.priority==='normal'?'medium':'medium'),points:Math.max(0,Number(t.points??10)||0),doneDates:arr(t.doneDates).map(String),doneAt:t.doneAt||null,createdAt};
+  });
+  base.inventory=arr(raw.inventory).filter(x=>x&&x.name).map(i=>({id:String(i.id||uid()),name:String(i.name),category:String(i.category||'سایر'),qty:Number(i.qty||0),min:Number(i.min||0),unit:String(i.unit||'عدد'),expiry:i.expiry||''}));
+  base.expenses=arr(raw.expenses).filter(x=>x&&x.title).map(e=>({id:String(e.id||uid()),title:String(e.title),category:String(e.category||'سایر'),amount:Math.max(0,Number(e.amount||0)),date:e.date||todayISO()}));
+  base.events=arr(raw.events).filter(x=>x&&x.title).map(e=>({id:String(e.id||uid()),title:String(e.title),date:e.date||todayISO(),time:String(e.time||''),note:String(e.note||'')}));
+  base.completions=arr(raw.completions).filter(c=>c&&c.taskId&&c.date).map(c=>({id:String(c.id||uid()),date:String(c.date),taskId:String(c.taskId),taskTitle:String(c.taskTitle||''),pointsPerMember:Math.max(0,Number(c.pointsPerMember)||0),members:arr(c.members).map(m=>({memberId:String(m.memberId||''),name:String(m.name||'عضو خانواده'),points:Math.max(0,Number(m.points)||0)})),note:String(c.note||'')}));
+  base.reports=arr(raw.reports).filter(r=>r&&r.id).map(r=>({id:String(r.id),period:['daily','weekly','monthly','yearly'].includes(r.period)?r.period:'daily',label:String(r.label||'گزارش عملکرد'),from:String(r.from||r.date||todayISO()),to:String(r.to||r.date||todayISO()),createdAt:String(r.createdAt||r.date||todayISO()),completionCount:Math.max(0,Number(r.completionCount??r.done)||0),totalTasks:Math.max(0,Number(r.totalTasks??r.total)||0),pointTotal:Math.max(0,Number(r.pointTotal)||0),memberTotals:arr(r.memberTotals).map(m=>({memberId:String(m.memberId||''),name:String(m.name||''),points:Math.max(0,Number(m.points)||0),count:Math.max(0,Number(m.count)||0)}))}));
+  base.settings=Object.assign({},base.settings,raw.settings&&typeof raw.settings==='object'?raw.settings:{});
+  return base;
 }
-
-function renderToday(){
- document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("fa-IR",{weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(new Date());
- const all=activeTasks().filter(t=>t.period==="daily"||t.period==="asneeded"||t.period==="weekly");
- let list=all;if(todayFilter==="done")list=all.filter(isDone);if(todayFilter==="open")list=all.filter(t=>!isDone(t));
- document.getElementById("todayTasks").innerHTML=list.length?list.map(taskHtml).join(""):`<div class="empty">موردی برای نمایش وجود ندارد.</div>`;
- const d=all.filter(isDone).length,p=all.length?Math.round(d/all.length*100):100;document.getElementById("todayProgress").style.width=p+"%";document.getElementById("todayProgressText").textContent=`${fa(d)} از ${fa(all.length)} وظیفه انجام شده · ${fa(p)}٪`;
+function migrateLegacy(raw){
+  const x=normalizeState({...raw,tasks:[],family:raw.family||[]});
+  const familyIds=new Set(x.family.map(m=>m.id));
+  x.tasks=(Array.isArray(raw.tasks)?raw.tasks:[]).filter(t=>t&&t.title).map(t=>{
+    const id=t.assignee&&familyIds.has(String(t.assignee))?[String(t.assignee)]:[];
+    const repeat={daily:'daily',weekly:'weekly',monthly:'monthly',yearly:'yearly',asneeded:'once'}[t.period]||'once';
+    const createdAt=t.createdAt||todayISO();
+    return {id:String(t.id||uid()),title:String(t.title),category:String(t.category||'خانه‌داری'),note:'',assigneeIds:id,repeat,startDate:t.startDate||createdAt,dueDate:repeat==='once'?(t.dueDate||t.startDate||todayISO()):'',priority:['low','medium','high'].includes(t.priority)?t.priority:(t.priority==='high'?'high':'medium'),points:Math.max(0,Number(t.points??10)||0),doneDates:Array.isArray(t.doneDates)?t.doneDates:[],doneAt:t.doneAt||null,createdAt};
+  });
+  x.inventory=Array.isArray(raw.inventory)?raw.inventory:[];
+  x.expenses=Array.isArray(raw.expenses)?raw.expenses:[];
+  x.events=Array.isArray(raw.events)?raw.events:[];
+  x.reports=Array.isArray(raw.reports)?raw.reports:(Array.isArray(raw.history)?raw.history.map(h=>({id:String(h.id||uid()),period:h.period||'daily',label:h.label||'گزارش قبلی',date:h.date||todayISO(),from:h.date||todayISO(),to:h.date||todayISO(),done:Number(h.done||0),total:Number(h.total||0),pointTotal:0,memberTotals:[]})):[]);
+  x.completions=Array.isArray(raw.completions)?raw.completions:[];
+  x.settings=Object.assign({},x.settings,raw.settings||{});
+  return normalizeState(x);
 }
-document.querySelectorAll("#todayFilters .tab").forEach(b=>b.onclick=()=>{todayFilter=b.dataset.filter;document.querySelectorAll("#todayFilters .tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderToday()});
-
-function renderPeriods(){
- const arr=activeTasks().filter(t=>t.period===currentPeriod);
- document.getElementById("periodTitle").textContent="وظایف "+periodNames[currentPeriod];
- document.getElementById("periodTasks").innerHTML=arr.length?arr.map(taskHtml).join(""):`<div class="empty">وظیفه‌ای در این بازه تعریف نشده است.</div>`;
- const d=arr.filter(isDone).length,p=arr.length?Math.round(d/arr.length*100):100;document.getElementById("periodStats").innerHTML=`<div class="muted">پیشرفت این بازه</div><div class="progress" style="margin-top:8px"><i style="width:${p}%"></i></div><b style="display:block;margin-top:8px">${fa(p)}٪</b>`;
- document.querySelectorAll("#periodTabs .tab").forEach(x=>x.classList.toggle("active",x.dataset.period===currentPeriod));
+function loadState(){
+  try{
+    const current=localStorage.getItem(STORE_KEY);
+    if(current)return normalizeState(JSON.parse(current));
+    const legacy=localStorage.getItem(LEGACY_KEY);
+    if(legacy){const migrated=migrateLegacy(JSON.parse(legacy));localStorage.setItem(STORE_KEY,JSON.stringify(migrated));return migrated;}
+  }catch(err){console.warn('خطا در خواندن اطلاعات ذخیره‌شده',err);}
+  return newState();
 }
-document.querySelectorAll("#periodTabs .tab").forEach(b=>b.onclick=()=>{currentPeriod=b.dataset.period;renderPeriods()});
+function saveState(){
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true;}
+  catch(err){toast('ذخیره اطلاعات انجام نشد؛ فضای مرورگر کافی نیست. پشتیبان بگیرید.');console.error(err);return false;}
+}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+function memberById(id){return state.family.find(m=>m.id===id);}
+function assigneeNames(task){return (task.assigneeIds||[]).map(memberById).filter(Boolean).map(m=>m.name);}
+function completionPoints(c){return (c.members||[]).reduce((sum,m)=>sum+Number(m.points||0),0);}
+function memberTotalPoints(memberId){return state.completions.reduce((sum,c)=>sum+(c.members||[]).filter(m=>m.memberId===memberId).reduce((a,m)=>a+Number(m.points||0),0),0);}
+function memberCompletionCount(memberId){return state.completions.filter(c=>(c.members||[]).some(m=>m.memberId===memberId)).length;}
+function memberTaskScoreRows(memberId){
+  const map=new Map();
+  state.completions.forEach(c=>{const earned=(c.members||[]).find(m=>m.memberId===memberId);if(!earned)return;const row=map.get(c.taskId)||{taskId:c.taskId,title:c.taskTitle||'وظیفه حذف‌شده',count:0,points:0};row.count++;row.points+=Number(earned.points||0);map.set(c.taskId,row);});
+  return [...map.values()].sort((a,b)=>b.points-a.points);
+}
+function openMemberScoreDetails(memberId){
+  const member=memberById(memberId);if(!member)return;
+  const rows=memberTaskScoreRows(memberId),total=memberTotalPoints(memberId);
+  const body=`<div class="notice" style="margin-bottom:12px"><b>${esc(member.name)}</b> تا این لحظه <b>${pointsText(total)}</b> از ${fa(memberCompletionCount(memberId))} نوبت انجام وظیفه دریافت کرده است.</div>
+    ${rows.length?`<div class="table-wrap"><table class="table"><thead><tr><th>عنوان وظیفه</th><th>تعداد دفعات</th><th>جمع امتیاز</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.title)}</td><td>${fa(r.count)}</td><td><b>${fa(r.points)}</b></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">هنوز امتیازی برای این عضو ثبت نشده است.</div>'}`;
+  showModal('ریز امتیازهای '+member.name,body,()=>closeModal(),'بستن');
+}
+function taskTotalPoints(taskId){return state.completions.filter(c=>c.taskId===taskId).reduce((sum,c)=>sum+completionPoints(c),0);}
+function pointsText(n){return fa(Number(n||0).toLocaleString('en-US'))+' امتیاز';}
+function taskAssigneeHtml(t){
+  const names=assigneeNames(t);
+  if(!names.length)return '<span class="person-chip unassigned">● بدون مسئول مشخص</span>';
+  return names.map((n,i)=>`<span class="person-chip"><i class="person-dot"></i>${esc(n)}</span>`).join('');
+}
+function isScheduled(t,date=todayISO()){
+  if(t.repeat==='once')return date===(t.dueDate||t.startDate);
+  if(!t.startDate||date<t.startDate)return false;
+  const d=parseISO(date),s=parseISO(t.startDate);
+  if(!d||!s)return false;
+  if(t.repeat==='daily')return true;
+  if(t.repeat==='weekly')return d.getDay()===s.getDay();
+  if(t.repeat==='monthly'){const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return d.getDate()===Math.min(s.getDate(),last);}
+  if(t.repeat==='yearly')return d.getMonth()===s.getMonth()&&d.getDate()===s.getDate();
+  return false;
+}
+function isDone(t,date=todayISO()){
+  return t.repeat==='once'?Boolean(t.doneAt):Array.isArray(t.doneDates)&&t.doneDates.includes(date);
+}
+function isOverdue(t){const due=t.dueDate||t.startDate;return t.repeat==='once'&&!t.doneAt&&!!due&&due<todayISO();}
+function todayTasks(){const d=todayISO();return state.tasks.filter(t=>t.repeat==='once'?(t.doneAt===d||(!t.doneAt&&(t.dueDate||t.startDate)<=d)):isScheduled(t,d));}
+function setTaskDone(t){
+  const d=t.repeat==='once'?(t.doneAt||todayISO()):todayISO();
+  if(isDone(t)){
+    if(!confirm('علامت انجام این وظیفه برداشته شود؟ امتیازهای ثبت‌شده برای همین نوبت نیز حذف خواهند شد.'))return;
+    if(t.repeat==='once')t.doneAt=null;else t.doneDates=(t.doneDates||[]).filter(x=>x!==d);
+    state.completions=state.completions.filter(c=>!(c.taskId===t.id&&c.date===d));
+    saveState();renderAll();toast('ثبت انجام و امتیاز این نوبت حذف شد.');
+  }else openCompletionForm(t);
+}
+function openCompletionForm(t){
+  const assigned=(t.assigneeIds||[]);
+  const opts=state.family.map(m=>`<label class="member-option"><input type="checkbox" name="completedBy" value="${esc(m.id)}" ${assigned.includes(m.id)?'checked':''}><span>${esc(m.name)}</span></label>`).join('');
+  const body=`<div class="notice" style="margin-bottom:12px">وظیفه «${esc(t.title)}» انجام شده است؟ افرادی را انتخاب کنید که واقعاً در انجام آن نقش داشته‌اند تا امتیاز به نام آن‌ها ثبت شود.</div>
+    <div class="form-field"><label class="form-label">چه کسانی این وظیفه را انجام دادند؟</label><div class="member-picker">${opts||'<div class="small-text">هنوز عضوی ثبت نشده است؛ می‌توانید انجام وظیفه را بدون امتیاز ثبت کنید.</div>'}</div><div class="help">انتخاب مسئولان اولیه به‌صورت پیش‌فرض انجام شده است؛ در صورت نیاز آن را تغییر دهید.</div></div>
+    <div class="form-grid" style="margin-top:13px"><div class="form-field"><label class="form-label">امتیاز برای هر نفر</label><input class="field" type="number" id="completionPointsInput" min="0" max="100000" step="1" value="${Math.max(0,Number(t.points??10))}"><div class="help">هر عضو انتخاب‌شده، این مقدار امتیاز دریافت می‌کند.</div></div><div class="form-field"><label class="form-label">تاریخ ثبت انجام</label><input class="field" value="${dateFa(todayISO())}" disabled></div><div class="form-field full"><label class="form-label">یادداشت (اختیاری)</label><textarea class="field" id="completionNoteInput" rows="2" placeholder="توضیح کوتاه درباره انجام کار"></textarea></div></div>`;
+  showModal('ثبت انجام وظیفه و امتیازدهی',body,()=>{
+    const points=Number($('#completionPointsInput').value);
+    if(!Number.isFinite(points)||points<0||points>100000){toast('امتیاز واردشده معتبر نیست.');return;}
+    const ids=[...document.querySelectorAll('input[name="completedBy"]:checked')].map(el=>el.value);
+    const members=ids.map(id=>{const m=memberById(id);return m?{memberId:m.id,name:m.name,points}:null;}).filter(Boolean);
+    const date=todayISO();
+    state.completions.push({id:uid(),date,taskId:t.id,taskTitle:t.title,pointsPerMember:points,members,note:$('#completionNoteInput').value.trim()});
+    if(t.repeat==='once')t.doneAt=date;else{t.doneDates=t.doneDates||[];if(!t.doneDates.includes(date))t.doneDates.push(date);}
+    saveState();closeModal();renderAll();toast(members.length?`انجام وظیفه ثبت شد؛ ${fa(points*members.length)} امتیاز به اعضا تعلق گرفت.`:'انجام وظیفه بدون امتیاز ثبت شد.');
+  },'ثبت انجام کار');
+}
+function openPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#navigation button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('#pageTitle').textContent=PAGE_NAMES[page];renderAll();window.scrollTo({top:0,behavior:'smooth'});}
+function showModal(title,body,onSave,saveLabel='ذخیره'){
+  $('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modalFoot').innerHTML=`<button class="btn" id="modalCancel">انصراف</button><button class="btn primary" id="modalSave">${saveLabel}</button>`;
+  $('#modalBack').classList.add('open');$('#modalBack').setAttribute('aria-hidden','false');
+  $('#modalClose').onclick=closeModal;$('#modalCancel').onclick=closeModal;
+  $('#modalSave').onclick=()=>onSave();
+  $('#modalBack').onclick=e=>{if(e.target===$('#modalBack'))closeModal();};
+  setTimeout(()=>$('#modalBody input:not([type=checkbox]),#modalBody select,#modalBody textarea')?.focus(),80);
+}
+function closeModal(){$('#modalBack').classList.remove('open');$('#modalBack').setAttribute('aria-hidden','true');}
+$('#modalClose').addEventListener('click',closeModal);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
+function taskCard(t,showActions=true){
+  const done=isDone(t),due=t.dueDate||t.startDate,when=t.repeat==='once'?(isOverdue(t)?`مهلت گذشته · ${dateFa(due)}`:`مهلت انجام: ${dateFa(due)}`):REPEAT[t.repeat];
+  const p=t.priority||'medium',sum=taskTotalPoints(t.id);
+  return `<article class="task-card ${done?'completed':''}">
+    <button class="tick ${done?'checked':''}" data-complete="${esc(t.id)}" aria-label="${done?'برداشتن ثبت انجام':'ثبت انجام وظیفه'}">${done?'✓':''}</button>
+    <div class="task-main"><div class="task-title">${esc(t.title)} <span class="status priority-${p}">اولویت ${PRIORITY[p]||'متوسط'}</span></div>
+      <div class="task-meta">${esc(t.category)} · ${esc(when)}${t.note?' · '+esc(t.note):''}</div><div class="assignees">${taskAssigneeHtml(t)}</div>
+      <div class="score-line"><span class="score-chip">امتیاز پایه: <b>${fa(t.points??10)}</b> برای هر نفر</span><span class="score-chip">جمع امتیاز این وظیفه: <b>${fa(sum)}</b></span></div></div>
+    ${showActions?`<div class="task-actions"><button class="mini-btn" data-edit-task="${esc(t.id)}">ویرایش</button><button class="mini-btn" data-delete-task="${esc(t.id)}">حذف</button></div>`:''}
+  </article>`;
+}
+function renderHome(){
+  const list=todayTasks(),done=list.filter(t=>isDone(t)).length,open=list.length-done,unassigned=list.filter(t=>(t.assigneeIds||[]).length===0).length,pct=list.length?Math.round(done/list.length*100):100;
+  $('#statToday').textContent=fa(list.length);$('#statDone').textContent=fa(done);$('#statPending').textContent=fa(open);$('#statUnassigned').textContent=fa(unassigned);
+  $('#homeProgress').style.width=pct+'%';$('#homeProgressText').textContent=list.length?`${fa(done)} از ${fa(list.length)} کار انجام شده`:'برای امروز هنوز وظیفه‌ای ثبت نشده است.';$('#homeProgressPct').textContent=fa(pct)+'٪';
+  const toShow=list.filter(t=>!isDone(t)).slice(0,6);
+  $('#homeTaskList').innerHTML=toShow.length?toShow.map(t=>taskCard(t,false)).join(''):`<div class="empty"><div class="empty-icon">✓</div><b>${list.length?'همه کارهای امروز انجام شده‌اند':'هنوز کاری برای امروز ثبت نشده است'}</b>${list.length?'خسته نباشید!':'با افزودن یک وظیفه، برنامه روزتان را شروع کنید.'}<button class="btn primary small" style="margin-top:10px" data-add-task-inline="1">＋ افزودن وظیفه</button></div>`;
+  $('#homeFamilyList').innerHTML=state.family.length?state.family.map(m=>{
+    const own=list.filter(t=>(t.assigneeIds||[]).includes(m.id)),ownDone=own.filter(t=>isDone(t)).length,pr=own.length?Math.round(ownDone/own.length*100):100;
+    return `<div class="member-row"><div class="avatar" style="background:${COLORS[state.family.indexOf(m)%COLORS.length]}">${esc(m.name.slice(0,1))}</div><div class="member-info"><b>${esc(m.name)}</b><small>${fa(ownDone)} از ${fa(own.length)} کار امروز انجام شده · ${pointsText(memberTotalPoints(m.id))}</small></div><div class="member-progress"><div class="progress"><i style="width:${pr}%"></i></div><div class="small-text" style="text-align:left;margin-top:5px">${fa(pr)}٪</div></div></div>`;
+  }).join(''):'';
+  $('#homeNoFamily').style.display=state.family.length?'none':'block';$('#homeFamilyList').style.display=state.family.length?'grid':'none';
+  $('#welcomeText').textContent=state.family.length?`امروز ${fa(open)} کار باقی مانده است. هر وظیفه را به مسئول آن بسپارید و پیشرفت همه را یک‌جا ببینید.`:'اعضای خانواده را ثبت کنید و بعد وظایف خانه را بین آن‌ها تقسیم کنید.';
+  const upcoming=state.events.filter(e=>e.date>=todayISO()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+  $('#homeReminders').innerHTML=upcoming.length?upcoming.map(e=>`<div class="member-row" style="margin-bottom:8px"><div class="avatar">□</div><div class="member-info"><b>${esc(e.title)}</b><small>${dateFa(e.date)}${e.time?' · '+esc(e.time):''}</small></div></div>`).join(''):'<div class="empty">یادآوری ثبت‌شده‌ای وجود ندارد.</div>';
+  const alerts=[];
+  if(unassigned)alerts.push(`<div class="notice warn">${fa(unassigned)} وظیفه امروز هنوز مسئول مشخصی ندارد. از بخش وظایف برای تعیین مسئول اقدام کنید.</div>`);
+  const low=state.inventory.filter(i=>i.qty<=i.min).length;if(low)alerts.push(`<div class="notice warn" style="margin-top:8px">موجودی ${fa(low)} قلم به حداقل یا کمتر رسیده است.</div>`);
+  $('#homeAlerts').innerHTML=alerts.join('');
+}
+function renderTaskFilters(){
+  if(taskView.member&&taskView.member!=='none'&&!state.family.some(m=>m.id===taskView.member))taskView.member='';
+  const sel=$('#taskMemberFilter'),prev=taskView.member;
+  sel.innerHTML='<option value="">همه اعضا</option><option value="none">بدون مسئول</option>'+state.family.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+  sel.value=(prev==='none'||state.family.some(m=>m.id===prev))?prev:'';
+}
 function renderTasks(){
- const q=document.getElementById("taskSearch").value.trim().toLowerCase(),cat=document.getElementById("taskCat").value,per=document.getElementById("taskPeriod").value;
- const arr=activeTasks().filter(t=>(!q||`${t.title} ${t.group} ${t.category}`.toLowerCase().includes(q))&&(!cat||t.category===cat)&&(!per||t.period===per));
- document.getElementById("taskList").innerHTML=arr.length?arr.map(taskHtml).join(""):`<div class="empty">وظیفه‌ای با این فیلتر پیدا نشد.</div>`;
+  const q=taskView.search.toLowerCase(),member=taskView.member,status=taskView.status;
+  let arr=state.tasks.filter(t=>!q||`${t.title} ${t.category} ${t.note}`.toLowerCase().includes(q));
+  if(member==='none')arr=arr.filter(t=>!t.assigneeIds.length);else if(member)arr=arr.filter(t=>t.assigneeIds.includes(member));
+  if(status==='open')arr=arr.filter(t=>t.repeat==='once'?!t.doneAt:!isDone(t));
+  else if(status==='done')arr=arr.filter(t=>t.repeat==='once'?Boolean(t.doneAt):isDone(t));
+  arr.sort((a,b)=>{const aDone=isDone(a),bDone=isDone(b),rank={high:3,medium:2,low:1};return Number(aDone)-Number(bDone)||(rank[b.priority||'medium']-rank[a.priority||'medium']);});
+  $('#taskPageList').innerHTML=arr.length?arr.map(t=>taskCard(t,true)).join(''):'<div class="empty"><div class="empty-icon">☷</div><b>وظیفه‌ای پیدا نشد</b>فیلترها را تغییر دهید یا یک وظیفه جدید اضافه کنید.<button class="btn primary small" data-add-task-inline="1" style="margin-top:10px">＋ افزودن وظیفه</button></div>';
 }
-document.getElementById("taskSearch").oninput=renderTasks;document.getElementById("taskCat").onchange=renderTasks;document.getElementById("taskPeriod").onchange=renderTasks;
-document.getElementById("taskCat").innerHTML='<option value="">همه دسته‌ها</option>'+cats.map(c=>`<option>${c}</option>`).join("");
-
-function renderInventory(){
- const q=document.getElementById("invSearch").value.trim().toLowerCase(),f=document.getElementById("invFilter").value;
- let a=state.inventory.filter(i=>!q||`${i.name} ${i.category}`.toLowerCase().includes(q));
- if(f==="low")a=a.filter(i=>Number(i.qty)<=Number(i.min));if(f==="expire")a=a.filter(i=>daysFromToday(i.expiry)<=30);
- document.getElementById("invTotal").textContent=fa(state.inventory.length);document.getElementById("invLow").textContent=fa(state.inventory.filter(i=>i.qty<=i.min).length);document.getElementById("invExpire").textContent=fa(state.inventory.filter(i=>i.expiry&&daysFromToday(i.expiry)<=30).length);
- document.getElementById("inventoryTable").innerHTML=a.map(i=>{const low=i.qty<=i.min,ex=i.expiry&&daysFromToday(i.expiry)<=30;return `<tr><td><b>${esc(i.name)}</b></td><td>${esc(i.category)}</td><td>${fa(i.qty)} ${esc(i.unit||"")}</td><td>${fa(i.min)}</td><td>${fmtDate(i.expiry)}</td><td>${low?'<span class="danger-txt">رو به اتمام</span>':ex?'<span class="warntxt">نزدیک انقضا</span>':'<span class="goodtxt">مناسب</span>'}</td><td><button class="mini" data-edit-item="${i.id}">ویرایش</button> <button class="mini" data-delete-item="${i.id}">حذف</button></td></tr>`}).join("");
-}
-document.getElementById("invSearch").oninput=renderInventory;document.getElementById("invFilter").onchange=renderInventory;
-document.addEventListener("click",e=>{const b=e.target.closest("[data-edit-item]");if(b)openItemModal(state.inventory.find(i=>i.id===b.dataset.editItem));const d=e.target.closest("[data-delete-item]");if(d&&confirm("این قلم حذف شود؟")){state.inventory=state.inventory.filter(i=>i.id!==d.dataset.deleteItem);save();renderAll()}});
-
-function renderFinance(){
- const now=new Date(),ym=todayISO().slice(0,7),td=todayISO();const month=state.expenses.filter(e=>e.date?.startsWith(ym)).reduce((a,e)=>a+Number(e.amount),0),today=state.expenses.filter(e=>e.date===td).reduce((a,e)=>a+Number(e.amount),0);
- document.getElementById("monthExpense").textContent=fmtMoney(month);document.getElementById("todayExpense").textContent=fmtMoney(today);document.getElementById("expenseCount").textContent=fa(state.expenses.length);
- document.getElementById("expenseTable").innerHTML=state.expenses.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td>${esc(e.title)}</td><td>${esc(e.category)}</td><td>${fmtMoney(e.amount)}</td><td>${fmtDate(e.date)}</td><td><button class="mini" data-delete-expense="${e.id}">حذف</button></td></tr>`).join("");
-}
-document.addEventListener("click",e=>{const d=e.target.closest("[data-delete-expense]");if(d&&confirm("این هزینه حذف شود؟")){state.expenses=state.expenses.filter(x=>x.id!==d.dataset.deleteExpense);save();renderAll()}});
-
-function renderCalendar(){
- const ev=state.events.slice().sort((a,b)=>a.date.localeCompare(b.date));
- document.getElementById("eventList").innerHTML=ev.length?ev.map(e=>`<div class="event"><i class="dot"></i><div><b>${esc(e.title)}</b><div class="muted">${fmtDate(e.date)}${e.time?" · "+fa(e.time):""}</div><div>${esc(e.note||"")}</div></div></div>`).join(""):`<div class="empty">هنوز رویدادی ثبت نشده است.</div>`;
- document.getElementById("noteList").innerHTML=state.notes.slice(-5).reverse().map(n=>`<div class="notice" style="margin-bottom:7px"><b>${fmtDate(n.date)}</b><div>${esc(n.text)}</div></div>`).join("");
-}
-function renderHistory(){
- const h=state.history.filter(x=>x.period===currentHistory).slice().reverse();
- document.querySelectorAll("#historyTabs .tab").forEach(x=>x.classList.toggle("active",x.dataset.hperiod===currentHistory));
- document.getElementById("flashGrid").innerHTML=h.length?h.map(x=>`<div class="flash"><canvas id="cv-${x.id}" width="900" height="560"></canvas><div class="flash-body"><b>${esc(x.label)}</b><div class="muted">${fa(x.done)} از ${fa(x.total)} · ${fa(x.pct)}٪</div><div class="flash-actions"><button class="btn" data-share-report="${x.id}">ارسال تصویر</button><button class="btn" data-save-report="${x.id}">ذخیره تصویر</button></div></div></div>`).join(""):`<div class="empty" style="grid-column:1/-1">برای این بازه هنوز گزارشی ساخته نشده است.</div>`;
- setTimeout(()=>h.forEach(drawFlash),0);
-}
-document.querySelectorAll("#historyTabs .tab").forEach(b=>b.onclick=()=>{currentHistory=b.dataset.hperiod;renderHistory()});
-
-function drawFlash(x){
- const c=document.getElementById("cv-"+x.id);if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;
- ctx.fillStyle="#101a31";ctx.fillRect(0,0,w,h);ctx.fillStyle="#fff";ctx.font="bold 42px Tahoma";ctx.textAlign="right";ctx.fillText("خانه‌یار",w-50,70);
- ctx.font="bold 30px Tahoma";ctx.fillText(x.label,w-50,125);ctx.font="22px Tahoma";ctx.fillStyle="#bfc9dc";ctx.fillText("گزارش عملکرد مدیریت منزل",w-50,165);
- ctx.fillStyle="#fff";ctx.font="bold 72px Tahoma";ctx.fillText(fa(x.pct)+"٪",w-50,285);ctx.font="22px Tahoma";ctx.fillStyle="#bfc9dc";ctx.fillText("درصد تکمیل",w-50,325);
- ctx.fillStyle="#2d3d63";ctx.fillRect(50,365,w-100,22);ctx.fillStyle="#5576e8";ctx.fillRect(50,365,(w-100)*x.pct/100,22);
- ctx.fillStyle="#fff";ctx.font="24px Tahoma";ctx.fillText(`انجام‌شده: ${fa(x.done)}   |   کل: ${fa(x.total)}`,w-50,455);
- ctx.fillStyle="#8e9ab2";ctx.font="18px Tahoma";ctx.fillText("گزارش تولیدشده توسط خانه‌یار",w-50,515);
-}
-function makeReport(period=currentHistory){
- const ts=activeTasks(),d=ts.filter(t=>isDone(t)).length,total=ts.length,pct=total?Math.round(d/total*100):100;
- const label=period==="daily"?"گزارش امروز":period==="weekly"?"گزارش هفتگی":period==="monthly"?"گزارش ماهانه":"گزارش سالانه";
- const x={id:uid(),period,label,date:todayISO(),done:d,total,pct};state.history.push(x);save();renderHistory();toast("گزارش تصویری ساخته شد")}
-function downloadCanvas(x){const c=document.getElementById("cv-"+x.id);const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`خانه‌یار-${x.period}-${x.date}.png`;a.click()}
-async function shareCanvas(x){const c=document.getElementById("cv-"+x.id);c.toBlob(async blob=>{try{const file=new File([blob],`خانه‌یار-${x.period}-${x.date}.png`,{type:"image/png"});if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:"گزارش خانه‌یار",files:[file]});else{downloadCanvas(x);toast("امکان ارسال مستقیم در این مرورگر نبود؛ تصویر ذخیره شد.")}}catch{}}, "image/png")}
-document.addEventListener("click",e=>{const s=e.target.closest("[data-share-report]");if(s){const x=state.history.find(r=>r.id===s.dataset.shareReport);if(x)shareCanvas(x)}const d=e.target.closest("[data-save-report]");if(d){const x=state.history.find(r=>r.id===d.dataset.saveReport);if(x)downloadCanvas(x)}});
-
-function modal(title,body,foot){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modalFoot").innerHTML=foot;document.getElementById("modalBack").classList.add("open")}
-function closeModal(){document.getElementById("modalBack").classList.remove("open")}
-document.getElementById("modalClose").onclick=closeModal;document.getElementById("modalBack").onclick=e=>{if(e.target.id==="modalBack")closeModal()};
-
-function openTaskModal(t=null){
- const x=t||{category:"خانه‌داری",group:"",title:"",period:"daily",priority:"normal",active:true};
- modal(t?"ویرایش وظیفه":"افزودن وظیفه",`<div class="formgrid">
- <div><label class="label">دسته</label><select class="field" id="fcat">${cats.map(c=>`<option ${x.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
- <div><label class="label">دوره</label><select class="field" id="fperiod">${Object.entries(periodNames).map(([k,v])=>`<option value="${k}" ${x.period===k?"selected":""}>${v}</option>`).join("")}</select></div>
- <div class="full"><label class="label">موضوع اصلی</label><input class="field" id="fgroup" value="${esc(x.group)}"></div>
- <div class="full"><label class="label">عنوان وظیفه</label><input class="field" id="ftitle" value="${esc(x.title)}"></div>
- <div><label class="label">اولویت</label><select class="field" id="fpriority"><option value="normal" ${x.priority==="normal"?"selected":""}>عادی</option><option value="high" ${x.priority==="high"?"selected":""}>مهم</option></select></div>
- </div>`,`<button class="btn" id="cancelM">انصراف</button><button class="btn primary" id="saveM">ذخیره</button>`);
- document.getElementById("cancelM").onclick=closeModal;document.getElementById("saveM").onclick=()=>{const n={id:t?.id||uid(),category:fcat.value,group:fgroup.value.trim(),title:ftitle.value.trim(),period:fperiod.value,priority:fpriority.value,active:true,assignee:document.getElementById("fassignee")?.value||"",doneDates:t?.doneDates||[]};if(!n.title)return toast("عنوان وظیفه را وارد کنید");if(t)state.tasks=state.tasks.map(q=>q.id===t.id?n:q);else state.tasks.push(n);save();closeModal();renderAll();toast("وظیفه ذخیره شد")};
-}
-function openItemModal(i=null){
- const x=i||{name:"",category:"مواد غذایی",qty:0,min:1,unit:"عدد",expiry:""};
- modal(i?"ویرایش قلم":"افزودن قلم",`<div class="formgrid">
- <div><label class="label">نام قلم</label><input class="field" id="iname" value="${esc(x.name)}"></div>
- <div><label class="label">دسته</label><input class="field" id="icat" value="${esc(x.category)}"></div>
- <div><label class="label">موجودی</label><input class="field" type="number" id="iqty" value="${x.qty}"></div>
- <div><label class="label">حداقل موجودی</label><input class="field" type="number" id="imin" value="${x.min}"></div>
- <div><label class="label">واحد</label><input class="field" id="iunit" value="${esc(x.unit)}"></div>
- <div><label class="label">تاریخ انقضا</label><input class="field" type="date" id="iexp" value="${x.expiry||""}"></div>
- </div>`,`<button class="btn" id="cancelM">انصراف</button><button class="btn primary" id="saveM">ذخیره</button>`);
- document.getElementById("cancelM").onclick=closeModal;document.getElementById("saveM").onclick=()=>{const n={id:i?.id||uid(),name:iname.value.trim(),category:icat.value.trim(),qty:Number(iqty.value||0),min:Number(imin.value||0),unit:iunit.value.trim(),expiry:iexp.value};if(!n.name)return toast("نام قلم را وارد کنید");if(i)state.inventory=state.inventory.map(q=>q.id===i.id?n:q);else state.inventory.push(n);save();closeModal();renderAll();toast("موجودی ذخیره شد")};
-}
-function openExpenseModal(){
- modal("ثبت هزینه",`<div class="formgrid"><div><label class="label">عنوان</label><input class="field" id="etitle"></div><div><label class="label">دسته</label><input class="field" id="ecat" placeholder="خوراک، پوشاک، آموزش..."></div><div><label class="label">مبلغ</label><input class="field" type="number" id="eamount"></div><div><label class="label">تاریخ</label><input class="field" type="date" id="edate" value="${todayISO()}"></div></div>`,`<button class="btn" id="cancelM">انصراف</button><button class="btn primary" id="saveM">ذخیره</button>`);
- document.getElementById("cancelM").onclick=closeModal;document.getElementById("saveM").onclick=()=>{if(!etitle.value.trim()||!eamount.value)return toast("عنوان و مبلغ الزامی است");state.expenses.push({id:uid(),title:etitle.value.trim(),category:ecat.value.trim()||"سایر",amount:Number(eamount.value),date:edate.value});save();closeModal();renderAll();toast("هزینه ثبت شد")}
-}
-function openEventModal(){
- modal("افزودن رویداد",`<div class="formgrid"><div><label class="label">عنوان</label><input class="field" id="vtitle"></div><div><label class="label">تاریخ</label><input class="field" type="date" id="vdate" value="${todayISO()}"></div><div><label class="label">ساعت</label><input class="field" id="vtime" placeholder="۱۸:۳۰"></div><div class="full"><label class="label">توضیح</label><input class="field" id="vnote"></div></div>`,`<button class="btn" id="cancelM">انصراف</button><button class="btn primary" id="saveM">ذخیره</button>`);
- document.getElementById("cancelM").onclick=closeModal;document.getElementById("saveM").onclick=()=>{if(!vtitle.value.trim())return toast("عنوان رویداد را وارد کنید");state.events.push({id:uid(),title:vtitle.value.trim(),date:vdate.value,time:vtime.value,note:vnote.value.trim()});save();closeModal();renderAll();toast("رویداد ثبت شد")}
-}
-document.getElementById("addTask").onclick=()=>openTaskModal();document.getElementById("addToday").onclick=()=>openTaskModal();document.getElementById("addPeriodTask").onclick=()=>openTaskModal(null);document.getElementById("quickAdd").onclick=()=>openTaskModal();document.getElementById("addItem").onclick=()=>openItemModal();document.getElementById("addExpense").onclick=openExpenseModal;document.getElementById("addEvent").onclick=openEventModal;
-document.getElementById("makeReport").onclick=()=>makeReport(currentHistory);document.getElementById("reportBtn").onclick=()=>{currentHistory="daily";nav("history");makeReport("daily")};document.getElementById("shareLatest").onclick=()=>{const x=state.history[state.history.length-1];if(x)shareCanvas(x);else toast("هنوز گزارشی ساخته نشده است")};
-document.getElementById("clearHistory").onclick=()=>{if(confirm("تمام تاریخچه گزارش‌ها حذف شود؟")){state.history=[];save();renderHistory()}};
-document.getElementById("downloadAllReports").onclick=()=>state.history.forEach((x,i)=>setTimeout(()=>downloadCanvas(x),i*300));
-
-document.getElementById("saveQuickNote").onclick=()=>{const x=document.getElementById("quickNote");if(!x.value.trim())return;state.notes.push({id:uid(),date:todayISO(),text:x.value.trim()});x.value="";save();renderCalendar();toast("یادداشت ذخیره شد")};
-
-async function backup(){
- const data=JSON.stringify({app:"خانه‌یار",version:5,exportedAt:new Date().toISOString(),...state},null,2);
- const blob=new Blob([data],{type:"application/json"});let usedPicker=false;
- try{if(window.showSaveFilePicker){const h=await showSaveFilePicker({suggestedName:`خانه‌یار-پشتیبان-${todayISO()}.json`,types:[{description:"JSON",accept:{"application/json":[".json"]}}]});const w=await h.createWritable();await w.write(blob);await w.close();usedPicker=true}}catch{}
- if(!usedPicker){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`خانه‌یار-پشتیبان-${todayISO()}.json`;a.click();URL.revokeObjectURL(a.href)}
- toast("پشتیبان ذخیره شد")
-}
-function restore(){document.getElementById("restoreInput").click()}
-document.getElementById("restoreInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);state=mergeState(x);save();renderAll();toast("اطلاعات بازیابی شد")}catch{toast("فایل پشتیبان معتبر نیست")}};r.readAsText(f);e.target.value=""};
-document.getElementById("backupBtn").onclick=backup;document.getElementById("backupBtn2").onclick=backup;document.getElementById("restoreBtn").onclick=restore;document.getElementById("restoreBtn2").onclick=restore;
-
-function setTheme(t){state.settings.theme=t;save();applyTheme()}
-function applyTheme(){let t=state.settings.theme;if(t==="auto")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark"){document.documentElement.style.setProperty("--bg","#0b1220");document.documentElement.style.setProperty("--panel","#111a2b");document.documentElement.style.setProperty("--panel2","#172238");document.documentElement.style.setProperty("--text","#e9eef8");document.documentElement.style.setProperty("--muted","#a8b3c7");document.documentElement.style.setProperty("--line","#27344a")}else{document.documentElement.style.cssText=""}}
-
-// ---------- Family / responsibilities / scoring / notifications ----------
 function renderFamily(){
-  const list=document.getElementById("familyList");
-  const mini=document.getElementById("familyMini");
-  const count=document.getElementById("familyCount");
-  if(!list)return;
-  const fam=state.family||[];
-  count && (count.textContent=fa(fam.length));
-  if(mini) mini.textContent=fam.length ? fam.map(x=>x.name).join(" · ") : "هنوز عضوی ثبت نشده است.";
-  list.innerHTML=fam.length?fam.map(m=>{
-    const n=state.tasks.filter(t=>t.assignee===m.id).length;
-    return `<div class="notice" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><div><b>${esc(m.name)}</b><div class="muted">${esc(m.role||"عضو خانواده")} · ${fa(n)} مسئولیت</div></div><button class="mini" data-delete-family="${m.id}">حذف</button></div>`;
-  }).join(""):`<div class="empty">عضوی ثبت نشده است.</div>`;
+  $('#familyPageList').innerHTML=state.family.length?state.family.map((m,i)=>{
+    const own=state.tasks.filter(t=>t.assigneeIds.includes(m.id)),done=own.filter(t=>t.repeat==='once'?!!t.doneAt:isDone(t)).length,open=own.length-done,points=memberTotalPoints(m.id),count=memberCompletionCount(m.id);
+    return `<div class="card"><div class="family-card"><div class="avatar" style="width:48px;height:48px;background:${COLORS[i%COLORS.length]}">${esc(m.name.slice(0,1))}</div><div class="member-info"><b>${esc(m.name)}</b><small>${esc(m.role)}</small></div><div class="family-actions"><button class="mini-btn" data-edit-member="${esc(m.id)}">ویرایش</button><button class="mini-btn" data-delete-member="${esc(m.id)}">حذف</button></div></div><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px"><div class="notice"><b>${fa(own.length)}</b><br>کل وظایف واگذارشده</div><div class="notice"><b>${fa(open)}</b><br>در انتظار انجام</div><div class="notice"><b>${fa(count)}</b><br>دفعات انجام ثبت‌شده</div><div class="notice"><b>${pointsText(points)}</b><br>امتیاز نهایی عضو</div></div><div style="display:flex;gap:7px;margin-top:10px"><button class="btn small" style="flex:1" data-member-tasks="${esc(m.id)}">وظایف عضو</button><button class="btn small soft" style="flex:1" data-member-scores="${esc(m.id)}">ریز امتیازها</button></div></div>`;
+  }).join(''):'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">♧</div><b>اعضای خانواده هنوز ثبت نشده‌اند</b>برای شروع، نام اعضایی را که در کارهای خانه مشارکت می‌کنند اضافه کنید.<button class="btn primary small" id="emptyAddMember" style="margin-top:10px">＋ افزودن اولین عضو</button></div>';
 }
-function refreshAssigneeSelect(selected=""){
-  const s=document.getElementById("fassignee"); if(!s)return;
-  s.innerHTML='<option value="">بدون مسئول مشخص</option>'+(state.family||[]).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");
-  s.value=selected||"";
+function dateDiffFromToday(s){return daysBetween(todayISO(),s);}
+function itemStatus(i){if(i.qty<=i.min)return {text:'نیازمند خرید',cls:'bad'};if(i.expiry){const d=dateDiffFromToday(i.expiry);if(d<0)return {text:'منقضی‌شده',cls:'bad'};if(d<=30)return {text:'نزدیک انقضا',cls:'warn'};}return {text:'موجود',cls:'good'};}
+function renderShopping(){
+  const low=state.inventory.filter(i=>i.qty<=i.min).length,expiry=state.inventory.filter(i=>i.expiry&&dateDiffFromToday(i.expiry)<=30).length;
+  $('#itemTotal').textContent=fa(state.inventory.length);$('#itemLow').textContent=fa(low);$('#itemExpiry').textContent=fa(expiry);
+  const q=$('#itemSearch').value.trim().toLowerCase(),f=$('#itemFilter').value;
+  let a=state.inventory.filter(i=>!q||`${i.name} ${i.category}`.toLowerCase().includes(q));if(f==='low')a=a.filter(i=>i.qty<=i.min);if(f==='expiry')a=a.filter(i=>i.expiry&&dateDiffFromToday(i.expiry)<=30);
+  $('#itemTable').innerHTML=a.length?a.map(i=>{const s=itemStatus(i);return `<tr><td><b>${esc(i.name)}</b></td><td>${esc(i.category)}</td><td>${fa(i.qty)} ${esc(i.unit)}</td><td>${fa(i.min)}</td><td>${dateFa(i.expiry)}</td><td><span class="status ${s.cls}">${s.text}</span></td><td><button class="mini-btn" data-edit-item="${esc(i.id)}">ویرایش</button> <button class="mini-btn" data-delete-item="${esc(i.id)}">حذف</button></td></tr>`}).join(''):'<tr><td colspan="7"><div class="empty">قلمی برای نمایش وجود ندارد.</div></td></tr>';
 }
-function addFamilyMember(){
-  const name=prompt("نام عضو خانواده را وارد کنید:");
-  if(!name?.trim())return;
-  const role=prompt("نقش یا عنوان او (اختیاری):","عضو خانواده")||"عضو خانواده";
-  state.family.push({id:uid(),name:name.trim(),role:role.trim()});
-  save();renderFamily();renderAll();toast("عضو خانواده اضافه شد");
+function renderMoney(){
+  const ym=todayISO().slice(0,7),today=todayISO(),sum=state.expenses.filter(e=>e.date.startsWith(ym)).reduce((s,e)=>s+e.amount,0),day=state.expenses.filter(e=>e.date===today).reduce((s,e)=>s+e.amount,0);
+  $('#monthTotal').textContent=money(sum);$('#dayTotal').textContent=money(day);$('#expenseTotal').textContent=fa(state.expenses.length);
+  const a=state.expenses.slice().sort((x,y)=>y.date.localeCompare(x.date));
+  $('#expenseTable').innerHTML=a.length?a.map(e=>`<tr><td><b>${esc(e.title)}</b></td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td>${dateFa(e.date)}</td><td><button class="mini-btn" data-edit-expense="${esc(e.id)}">ویرایش</button> <button class="mini-btn" data-delete-expense="${esc(e.id)}">حذف</button></td></tr>`).join(''):'<tr><td colspan="5"><div class="empty">هنوز هزینه‌ای ثبت نشده است.</div></td></tr>';
 }
-document.getElementById("addFamily")?.addEventListener("click",addFamilyMember);
-document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-delete-family]");
-  if(b&&confirm("این عضو حذف شود؟")){
-    state.tasks.forEach(t=>{if(t.assignee===b.dataset.deleteFamily)t.assignee=""});
-    state.family=state.family.filter(x=>x.id!==b.dataset.deleteFamily);
-    save();renderFamily();renderAll();
-  }
-});
-function updateTodayScore(){
-  const all=activeTasks().filter(t=>t.period==="daily"||t.period==="asneeded"||t.period==="weekly");
-  const d=all.filter(isDone).length, pct=all.length?Math.round(d/all.length*100):100;
-  const s=document.getElementById("todayScore"),bar=document.getElementById("todayScoreBar");
-  if(s)s.textContent=fa(pct);
-  if(bar)bar.style.width=pct+"%";
-}
-function requestNotifications(){
-  if(!("Notification" in window))return toast("این مرورگر از اعلان پشتیبانی نمی‌کند");
-  Notification.requestPermission().then(p=>{
-    state.settings.notifyEnabled=p==="granted";
-    save();renderSettingsExtras();
-    toast(p==="granted"?"اعلان‌ها فعال شد":"اجازه اعلان داده نشد");
-  });
-}
-function renderSettingsExtras(){
-  const st=document.getElementById("notifyStatus"),tm=document.getElementById("notifyTime");
-  if(tm)tm.value=state.settings.notifyTime||"20:00";
-  if(st)st.textContent=state.settings.notifyEnabled?`یادآوری روزانه برای ساعت ${fa(state.settings.notifyTime||"20:00")} فعال است.`:"اعلان‌ها هنوز فعال نشده‌اند.";
-}
-document.getElementById("notifyBtn")?.addEventListener("click",requestNotifications);
-document.getElementById("saveNotify")?.addEventListener("click",()=>{
-  state.settings.notifyTime=document.getElementById("notifyTime")?.value||"20:00";
-  save();renderSettingsExtras();toast("تنظیم یادآوری ذخیره شد");
-});
-document.getElementById("installGuide")?.addEventListener("click",()=>{
-  alert("برای نصب واقعی خانه‌یار، برنامه را از طریق HTTPS یا localhost اجرا کنید؛ باز کردن مستقیم فایل HTML با file:// برای PWA کافی نیست. سپس گزینه «نصب برنامه» مرورگر را بزنید.");
-});
-// Rebind modal assignee when task modal opens.
-const _oldOpenTaskModal = window.openTaskModal;
-if(typeof _oldOpenTaskModal==="function"){
-  window.openTaskModal=function(t){
-    _oldOpenTaskModal(t);
-    setTimeout(()=>refreshAssigneeSelect(t?.assignee||""),30);
-  };
-}
-// Daily reminder check while app is open.
-function maybeNotify(){
-  if(!state.settings.notifyEnabled || !("Notification" in window) || Notification.permission!=="granted")return;
-  const key="homeyiarLastNotify";
-  const today=todayISO(), now=new Date();
-  const target=state.settings.notifyTime||"20:00";
-  const hm=now.toTimeString().slice(0,5);
-  if(hm>=target && localStorage.getItem(key)!==today){
-    const pending=activeTasks().filter(t=>(t.period==="daily"||t.period==="weekly"||t.period==="asneeded")&&!isDone(t)).length;
-    if(pending>0){
-      new Notification("خانه‌یار",{body:`امروز ${fa(pending)} وظیفه باقی مانده است. وقت یک مرور کوتاه است.`});
-      localStorage.setItem(key,today);
-    }
-  }
-}
-setInterval(maybeNotify,60000);
-
-document.getElementById("installSettings").onclick=()=>document.getElementById("installBtn")?.click();
-document.getElementById("themeBtn").onclick=()=>setTheme(state.settings.theme==="dark"?"light":"dark");document.getElementById("themeLight").onclick=()=>setTheme("light");document.getElementById("themeDark").onclick=()=>setTheme("dark");document.getElementById("themeAuto").onclick=()=>setTheme("auto");
-
-document.getElementById("globalSearchBtn").onclick=()=>{const q=prompt("جست‌وجوی سریع در وظایف:");if(!q)return;nav("tasks");document.getElementById("taskSearch").value=q;renderTasks()};
-document.getElementById("resetData").onclick=()=>{if(confirm("همه اطلاعات محلی پاک شود؟ این عمل قابل بازگشت نیست.")){localStorage.removeItem("khanehyar_v5");state=structuredClone(defaultState);save();renderAll();toast("اطلاعات بازنشانی شد")}};
-document.getElementById("exportCsv").onclick=()=>{let csv="\uFEFFدسته,موضوع,وظیفه,دوره,اولویت\n"+state.tasks.map(t=>[t.category,t.group,t.title,periodNames[t.period]||t.period,t.priority].map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=`خانه‌یار-وظایف-${todayISO()}.csv`;a.click()};
-
-
-// ---------- PWA / Install ----------
-let deferredInstallPrompt = null;
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(()=>{});
-  });
-}
-window.addEventListener("beforeinstallprompt", e => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const b=document.getElementById("installBtn");
-  if(b)b.style.display="inline-block";
-});
-document.getElementById("installBtn")?.addEventListener("click", async()=>{
-  if(!deferredInstallPrompt){toast("برای نصب، برنامه را از Chrome یا Edge و از طریق HTTPS/localhost باز کنید.");return}
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt=null;
-  document.getElementById("installBtn").style.display="none";
-});
-window.addEventListener("appinstalled",()=>toast("خانه‌یار با موفقیت نصب شد"));
-
-// ---------- Task report actions ----------
-function latestReportFor(period){
-  return state.history.filter(x=>x.period===period).slice(-1)[0];
-}
-function createAndShare(period){
-  makeReport(period);
-  setTimeout(()=>{
-    const x=state.history[state.history.length-1];
-    if(x) shareCanvas(x);
-  },80);
-}
-function createAndSave(period){
-  makeReport(period);
-  setTimeout(()=>{
-    const x=state.history[state.history.length-1];
-    if(x) downloadCanvas(x);
-  },80);
-}
-const bindMany=(ids,fn)=>ids.forEach(id=>document.getElementById(id)?.addEventListener("click",fn));
-bindMany(["saveTodayReportTop","saveTodayReportBottom"],()=>createAndSave("daily"));
-bindMany(["shareTodayReportTop","shareTodayReportBottom"],()=>createAndShare("daily"));
-bindMany(["savePeriodReportTop","savePeriodReportBottom"],()=>createAndSave(currentPeriod));
-bindMany(["sharePeriodReportTop","sharePeriodReportBottom"],()=>createAndShare(currentPeriod));
-bindMany(["saveAllTaskReportTop","saveAllTaskReportBottom"],()=>createAndSave("daily"));
-bindMany(["shareAllTaskReportTop","shareAllTaskReportBottom"],()=>createAndShare("daily"));
-
-if(location.protocol==="file:"){
-  setTimeout(()=>toast("برای نصب PWA، پوشه خانه‌یار را روی HTTPS یا localhost اجرا کنید."),900);
+function renderCalendar(){
+  const a=state.events.slice().sort((x,y)=>x.date.localeCompare(y.date));
+  $('#eventList').innerHTML=a.length?a.map(e=>`<div class="card"><div style="display:flex;gap:12px;align-items:flex-start"><div class="avatar">□</div><div class="member-info"><b>${esc(e.title)}</b><small>${dateFa(e.date)}${e.time?' · '+esc(e.time):''}</small>${e.note?`<div class="task-meta" style="margin-top:7px">${esc(e.note)}</div>`:''}</div></div><div style="display:flex;justify-content:flex-end;gap:6px;margin-top:10px"><button class="mini-btn" data-edit-event="${esc(e.id)}">ویرایش</button><button class="mini-btn" data-delete-event="${esc(e.id)}">حذف</button></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1"><div class="empty-icon">□</div><b>یادآوری‌ای ثبت نشده است</b>قرارها و تاریخ‌های مهم را اینجا یادداشت کنید.</div>';
 }
 function renderAll(){
- renderFamily();renderSettingsExtras();updateTodayScore();applyTheme();renderDashboard();renderToday();renderPeriods();renderTasks();renderInventory();renderFinance();renderCalendar();renderHistory()}
+  $('#todayLabel').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long'}).format(new Date())+' · '+dateFa(todayISO());
+  renderHome();renderTaskFilters();renderTasks();renderFamily();renderShopping();renderMoney();renderCalendar();renderReports();renderNotificationSettings();
+}
+
+function openTaskForm(t=null){
+  const x=t||{title:'',category:'خانه‌داری',note:'',assigneeIds:[],repeat:'once',startDate:todayISO(),dueDate:todayISO(),priority:'normal'};
+  const checks=state.family.length?state.family.map((m,i)=>`<label class="member-option"><input type="checkbox" name="assignee" value="${esc(m.id)}" ${(x.assigneeIds||[]).includes(m.id)?'checked':''}><span>${esc(m.name)}</span></label>`).join(''):'<div class="small-text">هنوز عضوی ثبت نشده است. می‌توانید فعلاً وظیفه را بدون مسئول ذخیره کنید.</div>';
+  const body=`<div class="form-grid">
+    <div class="form-field full"><label class="form-label">عنوان کار *</label><input class="field" id="taskTitleInput" maxlength="120" value="${esc(x.title)}" placeholder="مثلاً مرتب‌کردن اتاق پذیرایی"></div>
+    <div class="form-field"><label class="form-label">دسته‌بندی</label><select class="field" id="taskCategoryInput">${CATEGORIES.map(c=>`<option ${x.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    <div class="form-field"><label class="form-label">زمان انجام</label><select class="field" id="taskRepeatInput">${Object.entries(REPEAT).map(([k,v])=>`<option value="${k}" ${x.repeat===k?'selected':''}>${v}</option>`).join('')}</select></div>
+    <div class="form-field" id="taskDeadlineField" style="${x.repeat==='once'?'':'display:none'}"><label class="form-label" for="taskDateInput">مهلت انجام تا تاریخ</label><input class="field jalali-date" type="text" inputmode="numeric" dir="ltr" maxlength="10" placeholder="۱۴۰۵/۰۹/۲۰" id="taskDateInput" value="${esc(jalaliInputValue(x.dueDate||(x.repeat==='once'?x.startDate:todayISO())||todayISO()))}"><div class="help">آخرین روزی را وارد کنید که این کار باید تا آن زمان انجام شده باشد.</div></div>
+    <div class="form-field" id="taskRepeatDateNote" style="${x.repeat==='once'?'display:none':''}"><div class="notice">برای وظایف دوره‌ای، مهلت جداگانه‌ای لازم نیست؛ برنامه بر اساس دوره تکرار انتخاب‌شده اجرا می‌شود.</div></div>
+    <div class="form-field"><label class="form-label">اولویت انجام</label><select class="field" id="taskPriorityInput"><option value="low" ${x.priority==='low'?'selected':''}>کم</option><option value="medium" ${(!x.priority||x.priority==='medium'||x.priority==='normal')?'selected':''}>متوسط</option><option value="high" ${x.priority==='high'?'selected':''}>زیاد</option></select></div>
+    <div class="form-field"><label class="form-label">امتیاز پایه برای هر نفر</label><input class="field" id="taskPointsInput" type="number" min="0" max="100000" step="1" value="${Math.max(0,Number(x.points??10))}"><div class="help">هر بار که این وظیفه انجام شود، امتیاز به افرادی که واقعاً آن را انجام داده‌اند تعلق می‌گیرد.</div></div>
+    <div class="form-field full"><label class="form-label">مسئول انجام کار</label><div class="member-picker">${checks}</div><div class="help">یک نفر یا چند نفر را انتخاب کنید. اگر کسی انتخاب نشود، وظیفه با عنوان «بدون مسئول مشخص» ثبت خواهد شد.</div></div>
+    <div class="form-field full"><label class="form-label">توضیح (اختیاری)</label><textarea class="field" id="taskNoteInput" rows="2" placeholder="توضیح کوتاه یا جزئیات کار">${esc(x.note||'')}</textarea></div>
+  </div>`;
+  showModal(t?'ویرایش وظیفه':'افزودن وظیفه جدید',body,()=>{
+    const title=$('#taskTitleInput').value.trim();if(!title){toast('لطفاً عنوان کار را بنویسید.');$('#taskTitleInput').focus();return;}
+    const repeat=$('#taskRepeatInput').value;
+    let dueDate='';
+    if(repeat==='once'){
+      dueDate=readJalaliDate('#taskDateInput');
+      if(!dueDate){toast('لطفاً مهلت انجام را با قالب سال/ماه/روز شمسی وارد کنید.');$('#taskDateInput').focus();return;}
+    }
+    const assigneeIds=[...document.querySelectorAll('input[name="assignee"]:checked')].map(el=>el.value);
+    const points=Number($('#taskPointsInput').value);if(!Number.isFinite(points)||points<0||points>100000){toast('امتیاز پایه معتبر نیست.');return;}
+    const anchorDate=repeat==='once'?dueDate:(t&&t.repeat!=='once'?(t.startDate||t.createdAt||todayISO()):todayISO());
+    const n={id:t?.id||uid(),title,category:$('#taskCategoryInput').value,note:$('#taskNoteInput').value.trim(),assigneeIds,repeat,startDate:anchorDate,dueDate,priority:$('#taskPriorityInput').value,points,doneDates:t?.doneDates||[],doneAt:t?.doneAt||null,createdAt:t?.createdAt||todayISO()};
+    if(t)state.tasks=state.tasks.map(q=>q.id===t.id?n:q);else state.tasks.unshift(n);
+    saveState();closeModal();renderAll();toast(t?'وظیفه ویرایش شد.':'وظیفه اضافه شد.');
+  });
+  $('#taskRepeatInput').addEventListener('change',()=>{
+    const isOnce=$('#taskRepeatInput').value==='once';
+    $('#taskDeadlineField').style.display=isOnce?'':'none';
+    $('#taskRepeatDateNote').style.display=isOnce?'none':'';
+    if(isOnce&&!$('#taskDateInput').value.trim())$('#taskDateInput').value=jalaliInputValue(todayISO());
+  });
+}
+function openMemberForm(m=null){
+  const body=`<div class="form-grid"><div class="form-field full"><label class="form-label">نام عضو خانواده *</label><input class="field" id="memberNameInput" maxlength="50" value="${esc(m?.name||'')}" placeholder="مثلاً علی"></div><div class="form-field full"><label class="form-label">نسبت یا توضیح (اختیاری)</label><input class="field" id="memberRoleInput" maxlength="50" value="${esc(m?.role||'عضو خانواده')}" placeholder="مثلاً پدر، مادر، فرزند"></div></div>`;
+  showModal(m?'ویرایش عضو خانواده':'افزودن عضو خانواده',body,()=>{const name=$('#memberNameInput').value.trim();if(!name){toast('نام عضو را وارد کنید.');return;}if(state.family.some(x=>x.name.trim()===name&&x.id!==m?.id)){toast('این نام قبلاً ثبت شده است.');return;}const item={id:m?.id||uid(),name,role:$('#memberRoleInput').value.trim()||'عضو خانواده'};if(m)state.family=state.family.map(x=>x.id===m.id?item:x);else state.family.push(item);saveState();closeModal();renderAll();toast(m?'اطلاعات عضو ویرایش شد.':'عضو خانواده اضافه شد.');});
+}
+function openItemForm(item=null){
+  const x=item||{name:'',category:'مواد غذایی',qty:0,min:1,unit:'عدد',expiry:''};
+  const body=`<div class="form-grid"><div class="form-field"><label class="form-label">نام قلم *</label><input class="field" id="itemNameInput" value="${esc(x.name)}" placeholder="مثلاً برنج"></div><div class="form-field"><label class="form-label">دسته</label><input class="field" id="itemCategoryInput" value="${esc(x.category)}" placeholder="مواد غذایی"></div><div class="form-field"><label class="form-label">موجودی فعلی</label><input class="field" id="itemQtyInput" type="number" min="0" step="0.1" value="${x.qty}"></div><div class="form-field"><label class="form-label">حداقل موجودی</label><input class="field" id="itemMinInput" type="number" min="0" step="0.1" value="${x.min}"></div><div class="form-field"><label class="form-label">واحد</label><input class="field" id="itemUnitInput" value="${esc(x.unit)}" placeholder="عدد، بسته، کیلو..."></div><div class="form-field"><label class="form-label">تاریخ انقضا (اختیاری)</label><input class="field jalali-date" id="itemExpiryInput" type="text" inputmode="numeric" dir="ltr" maxlength="10" placeholder="۱۴۰۵/۰۹/۲۰" value="${esc(x.expiry?jalaliInputValue(x.expiry):'')}"></div></div>`;
+  showModal(item?'ویرایش قلم':'افزودن قلم به موجودی',body,()=>{const name=$('#itemNameInput').value.trim(),qty=Number($('#itemQtyInput').value),min=Number($('#itemMinInput').value);if(!name){toast('نام قلم را وارد کنید.');return;}if(qty<0||min<0||!Number.isFinite(qty)||!Number.isFinite(min)){toast('مقدار موجودی معتبر نیست.');return;}const expiry=readJalaliDate('#itemExpiryInput',{optional:true});if($('#itemExpiryInput').value.trim()&&!expiry){toast(jalaliDateHelp);$('#itemExpiryInput').focus();return;}const n={id:item?.id||uid(),name,category:$('#itemCategoryInput').value.trim()||'سایر',qty,min,unit:$('#itemUnitInput').value.trim()||'عدد',expiry};if(item)state.inventory=state.inventory.map(i=>i.id===item.id?n:i);else state.inventory.push(n);saveState();closeModal();renderAll();toast('موجودی ذخیره شد.');});
+}
+function openExpenseForm(exp=null){
+  const x=exp||{title:'',category:'خوراک',amount:'',date:todayISO()};
+  const body=`<div class="form-grid"><div class="form-field"><label class="form-label">عنوان هزینه *</label><input class="field" id="expenseTitleInput" value="${esc(x.title)}" placeholder="مثلاً خرید هفتگی"></div><div class="form-field"><label class="form-label">دسته</label><input class="field" id="expenseCategoryInput" value="${esc(x.category)}" placeholder="خوراک، پوشاک..."></div><div class="form-field"><label class="form-label">مبلغ به تومان *</label><input class="field" id="expenseAmountInput" type="number" min="0" step="1000" value="${x.amount}" placeholder="مثلاً ۵۰۰۰۰۰"></div><div class="form-field"><label class="form-label">تاریخ</label><input class="field jalali-date" id="expenseDateInput" type="text" inputmode="numeric" dir="ltr" maxlength="10" placeholder="۱۴۰۵/۰۹/۲۰" value="${esc(jalaliInputValue(x.date))}"></div></div>`;
+  showModal(exp?'ویرایش هزینه':'ثبت هزینه جدید',body,()=>{const title=$('#expenseTitleInput').value.trim(),amount=Number($('#expenseAmountInput').value),date=readJalaliDate('#expenseDateInput');if(!title||!$('#expenseAmountInput').value){toast('عنوان و مبلغ هزینه را وارد کنید.');return;}if(!date){toast(jalaliDateHelp);$('#expenseDateInput').focus();return;}if(amount<0||!Number.isFinite(amount)){toast('مبلغ واردشده معتبر نیست.');return;}const n={id:exp?.id||uid(),title,category:$('#expenseCategoryInput').value.trim()||'سایر',amount,date};if(exp)state.expenses=state.expenses.map(e=>e.id===exp.id?n:e);else state.expenses.push(n);saveState();closeModal();renderAll();toast('هزینه ثبت شد.');});
+}
+function openEventForm(event=null){
+  const x=event||{title:'',date:todayISO(),time:'',note:''};
+  const body=`<div class="form-grid"><div class="form-field full"><label class="form-label">عنوان یادآور *</label><input class="field" id="eventTitleInput" value="${esc(x.title)}" placeholder="مثلاً جلسه مدرسه"></div><div class="form-field"><label class="form-label">تاریخ</label><input class="field jalali-date" id="eventDateInput" type="text" inputmode="numeric" dir="ltr" maxlength="10" placeholder="۱۴۰۵/۰۹/۲۰" value="${esc(jalaliInputValue(x.date))}"></div><div class="form-field"><label class="form-label">ساعت (اختیاری)</label><input class="field" id="eventTimeInput" type="time" value="${esc(x.time)}"></div><div class="form-field full"><label class="form-label">توضیحات (اختیاری)</label><textarea class="field" id="eventNoteInput" rows="2">${esc(x.note)}</textarea></div></div>`;
+  showModal(event?'ویرایش یادآور':'ثبت یادآور جدید',body,()=>{const title=$('#eventTitleInput').value.trim();if(!title){toast('عنوان یادآور را وارد کنید.');return;}const date=readJalaliDate('#eventDateInput');if(!date){toast(jalaliDateHelp);$('#eventDateInput').focus();return;}const n={id:event?.id||uid(),title,date,time:$('#eventTimeInput').value,note:$('#eventNoteInput').value.trim()};if(event)state.events=state.events.map(e=>e.id===event.id?n:e);else state.events.push(n);saveState();closeModal();renderAll();toast('یادآور ذخیره شد.');});
+}
+
+function reportRange(period,date=todayISO()){
+  const d=parseISO(date),start=new Date(d),end=new Date(d);
+  if(period==='weekly'){const back=(d.getDay()+1)%7;start.setDate(d.getDate()-back);end.setTime(start.getTime());end.setDate(start.getDate()+6);}
+  else if(period==='monthly'){start.setDate(1);end.setMonth(d.getMonth()+1,0);}
+  else if(period==='yearly'){start.setMonth(0,1);end.setMonth(11,31);}
+  const iso=x=>localISO(x);return {from:iso(start),to:iso(end)};
+}
+function periodLabel(period,range){const titles={daily:'گزارش روزانه',weekly:'گزارش هفتگی',monthly:'گزارش ماهانه',yearly:'گزارش سالانه'};return `${titles[period]} · ${dateFa(range.from)}${range.to!==range.from?' تا '+dateFa(range.to):''}`;}
+function aggregateReport(from,to){
+  const entries=state.completions.filter(c=>c.date>=from&&c.date<=to);
+  const map=new Map();let totalPoints=0;
+  entries.forEach(c=>(c.members||[]).forEach(m=>{const key=m.memberId||m.name;const v=map.get(key)||{memberId:m.memberId,name:m.name,points:0,count:0};v.points+=Number(m.points||0);v.count++;map.set(key,v);totalPoints+=Number(m.points||0);}));
+  const memberTotals=[...map.values()].sort((a,b)=>b.points-a.points);
+  return {completionCount:entries.length,pointTotal:totalPoints,memberTotals};
+}
+function renderReports(){
+  const range=reportRange(currentReportPeriod),metrics=aggregateReport(range.from,range.to);
+  $('#reportDoneCount').textContent=fa(metrics.completionCount);$('#reportPoints').textContent=fa(metrics.pointTotal.toLocaleString('en-US'));$('#reportMembers').textContent=fa(metrics.memberTotals.length);
+  $('#reportRanking').innerHTML=metrics.memberTotals.length?metrics.memberTotals.map((m,i)=>`<div class="member-row"><div class="avatar">${fa(i+1)}</div><div class="member-info"><b>${esc(m.name)}</b><small>${fa(m.count)} نوبت امتیاز دریافت کرده</small></div><strong>${pointsText(m.points)}</strong></div>`).join(''):'<div class="empty">در این بازه هنوز امتیازی ثبت نشده است.</div>';
+  document.querySelectorAll('[data-report-period]').forEach(b=>b.classList.toggle('active',b.dataset.reportPeriod===currentReportPeriod));
+  const saved=state.reports.filter(r=>r.period===currentReportPeriod).slice().reverse();$('#reportSavedCount').textContent=`${fa(saved.length)} گزارش`;
+  $('#reportGrid').innerHTML=saved.length?saved.map(r=>`<div class="report-card"><canvas id="report-${esc(r.id)}" width="1000" height="620"></canvas><div class="small-text" style="margin-top:8px">${esc(r.label)}</div><div class="report-actions"><button class="btn small" data-download-report="${esc(r.id)}">ذخیره تصویر</button><button class="btn small" data-share-report="${esc(r.id)}">ارسال تصویر</button></div></div>`).join(''):'<div class="empty" style="grid-column:1/-1">برای این بازه هنوز گزارشی ساخته نشده است. با انتخاب «ساخت گزارش تصویری»، یک تصویر قابل ذخیره و ارسال بسازید.</div>';
+  setTimeout(()=>saved.forEach(drawReportCanvas),0);
+}
+function createReport(){
+  const range=reportRange(currentReportPeriod),metrics=aggregateReport(range.from,range.to);
+  const item={id:uid(),period:currentReportPeriod,label:periodLabel(currentReportPeriod,range),from:range.from,to:range.to,createdAt:new Date().toISOString(),completionCount:metrics.completionCount,totalTasks:metrics.completionCount,pointTotal:metrics.pointTotal,memberTotals:metrics.memberTotals};
+  state.reports.push(item);saveState();renderReports();toast('گزارش تصویری ساخته شد.');
+}
+function drawReportCanvas(r){
+  const c=document.getElementById('report-'+r.id);if(!c)return;const ctx=c.getContext('2d'),w=c.width,h=c.height;
+  ctx.fillStyle='#29483b';ctx.fillRect(0,0,w,h);ctx.fillStyle='#ffffff';ctx.textAlign='right';ctx.direction='rtl';ctx.font='bold 42px Tahoma';ctx.fillText('خانه‌یار',w-55,78);
+  ctx.fillStyle='#dcebe0';ctx.font='25px Tahoma';ctx.fillText(r.label||'گزارش عملکرد خانواده',w-55,132);
+  ctx.fillStyle='#ffffff';ctx.font='bold 72px Tahoma';ctx.fillText(fa(Number(r.pointTotal||0).toLocaleString('en-US')),w-55,270);
+  ctx.font='25px Tahoma';ctx.fillStyle='#dcebe0';ctx.fillText('امتیاز مجموع اعضای خانواده',w-55,315);
+  ctx.fillStyle='#ffffff';ctx.font='bold 42px Tahoma';ctx.fillText(fa(r.completionCount||0),w-55,405);ctx.font='23px Tahoma';ctx.fillStyle='#dcebe0';ctx.fillText('دفعات انجام وظیفه ثبت‌شده',w-55,445);
+  ctx.fillStyle='#e2eee5';ctx.font='bold 25px Tahoma';ctx.fillText('امتیاز اعضا',w-55,510);
+  const rows=(r.memberTotals||[]).slice(0,3);ctx.font='21px Tahoma';rows.forEach((m,i)=>ctx.fillText(`${m.name}  ·  ${fa(m.points)} امتیاز`,w-55,550+i*30));
+  ctx.textAlign='left';ctx.fillStyle='#bfd3c5';ctx.font='16px Tahoma';ctx.fillText('گزارش ذخیره‌شده در خانه‌یار',55,h-28);
+}
+function downloadReport(id){const r=state.reports.find(x=>x.id===id),c=document.getElementById('report-'+id);if(!r||!c)return;const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`خانه‌یار-${r.period}-${r.from}.png`;a.click();}
+async function shareReport(id){const r=state.reports.find(x=>x.id===id),c=document.getElementById('report-'+id);if(!r||!c)return;c.toBlob(async blob=>{try{const file=new File([blob],`خانه‌یار-${r.period}-${r.from}.png`,{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:'گزارش خانه‌یار',files:[file]});else{downloadReport(id);toast('ارسال مستقیم پشتیبانی نمی‌شود؛ تصویر ذخیره شد.');}}catch(err){if(err?.name!=='AbortError')toast('ارسال تصویر انجام نشد.');}},'image/png');}
+function notificationStatus(){
+  if(!('Notification' in window))return 'این مرورگر از اعلان‌های سیستمی پشتیبانی نمی‌کند.';
+  if(Notification.permission==='granted')return 'اجازه اعلان صادر شده است.';
+  if(Notification.permission==='denied')return 'اجازه اعلان در تنظیمات مرورگر رد شده است؛ از تنظیمات سایت آن را فعال کنید.';
+  return 'برای نمایش اعلان‌ها، ابتدا اجازه اعلان مرورگر را صادر کنید.';
+}
+async function saveNotificationSettings(){
+  const enabled=$('#notifyEnabled').checked,time=$('#notifyTime').value||'20:00';
+  if(enabled){
+    if(!('Notification' in window)){toast('این مرورگر از اعلان‌های سیستمی پشتیبانی نمی‌کند.');$('#notifyEnabled').checked=false;return;}
+    let permission=Notification.permission;if(permission!=='granted')permission=await Notification.requestPermission();
+    if(permission!=='granted'){state.settings.notifyEnabled=false;$('#notifyEnabled').checked=false;saveState();$('#notifyStatus').textContent=notificationStatus();toast('اجازه اعلان صادر نشد.');return;}
+  }
+  state.settings.notifyEnabled=enabled;state.settings.notifyTime=time;saveState();$('#notifyStatus').textContent=notificationStatus()+(enabled?' یادآوری زمان‌بندی‌شده فعال است.':' اعلان زمان‌بندی‌شده غیرفعال است.');
+  if(enabled)startNotificationChecker();else if(notificationTimer)clearInterval(notificationTimer);toast(enabled?'اعلان‌ها فعال و زمان یادآوری ذخیره شد.':'تنظیمات اعلان ذخیره شد.');
+}
+function sendBrowserNotification(title,body){if(!('Notification' in window)||Notification.permission!=='granted')return;const n=new Notification(title,{body,tag:'khanehyar-'+uid()});n.onclick=()=>{window.focus();n.close();};}
+function checkScheduledNotifications(){
+  if(!state.settings.notifyEnabled||!('Notification' in window)||Notification.permission!=='granted')return;
+  const now=new Date(),date=todayISO(),time=now.toTimeString().slice(0,5),notifyTime=state.settings.notifyTime||'20:00';
+  if(time>=notifyTime&&state.settings.lastDailyNotified!==date){
+    const today=todayTasks(),done=today.filter(isDone).length;sendBrowserNotification('یادآوری خانه‌یار',`امروز ${done} مورد از ${today.length} وظیفه انجام شده است. کارهای باقی‌مانده را بررسی کنید.`);state.settings.lastDailyNotified=date;saveState();
+  }
+  const notified=Array.isArray(state.settings.notifiedEventKeys)?state.settings.notifiedEventKeys:[];
+  state.events.filter(e=>e.date===date&&e.time).forEach(e=>{const key=e.id+'_'+date;if(!notified.includes(key)&&time>=e.time&&((Number(time.slice(0,2))*60+Number(time.slice(3)))-(Number(e.time.slice(0,2))*60+Number(e.time.slice(3))))<=3){sendBrowserNotification('یادآور خانه‌یار',`${e.title}${e.note?' — '+e.note:''}`);notified.push(key);}});
+  state.settings.notifiedEventKeys=notified.slice(-200);saveState();
+}
+function startNotificationChecker(){if(notificationTimer)clearInterval(notificationTimer);checkScheduledNotifications();notificationTimer=setInterval(checkScheduledNotifications,30000);}
+function renderNotificationSettings(){if(!$('#notifyEnabled'))return;$('#notifyEnabled').checked=Boolean(state.settings.notifyEnabled);$('#notifyTime').value=state.settings.notifyTime||'20:00';$('#notifyStatus').textContent=notificationStatus()+(state.settings.notifyEnabled?' یادآوری زمان‌بندی‌شده فعال است.':'');}
+
+function backup(){
+  const data={...state,backupCreatedAt:new Date().toISOString(),app:'khanehyar'};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`خانه‌یار-پشتیبان-${todayISO()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('فایل پشتیبان ذخیره شد.');
+}
+function restoreFile(file){
+  if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const raw=JSON.parse(reader.result);if(!raw||typeof raw!=='object'||(!Array.isArray(raw.tasks)&&!Array.isArray(raw.family)&&!Array.isArray(raw.inventory)))throw new Error('invalid');const next=Number(raw.version)>=2?normalizeState(raw):migrateLegacy(raw);if(!confirm('اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین شود؟ پیشنهاد می‌شود ابتدا از اطلاعات فعلی پشتیبان بگیرید.'))return;state=next;saveState();renderAll();toast('اطلاعات با موفقیت بازیابی شد.');}catch(err){toast('این فایل پشتیبان معتبر نیست یا قابل خواندن نیست.');}finally{$('#restoreInput').value='';}};reader.readAsText(file);}
+function exportTasks(){
+  const rows=[['عنوان وظیفه','دسته','مسئولان','تکرار','مهلت انجام','اولویت','امتیاز پایه هر نفر','امتیاز جمع‌شده','وضعیت']];
+  state.tasks.forEach(t=>rows.push([t.title,t.category,assigneeNames(t).join('، ')||'بدون مسئول',REPEAT[t.repeat],t.repeat==='once'?dateFa(t.dueDate||t.startDate):'بدون مهلت',PRIORITY[t.priority||'medium'],t.points??10,taskTotalPoints(t.id),t.repeat==='once'?(t.doneAt?'انجام‌شده':'باقی‌مانده'):(isDone(t)?'امروز انجام‌شده':'برنامه‌ای')]));
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`خانه‌یار-وظایف-${todayISO()}.csv`;a.click();URL.revokeObjectURL(url);toast('فهرست وظایف ذخیره شد.');
+}
+
+// Navigation and actions
+document.addEventListener('click',e=>{
+  const page=e.target.closest('[data-page],[data-go]');if(page){openPage(page.dataset.page||page.dataset.go);return;}
+  const complete=e.target.closest('[data-complete]');if(complete){const t=state.tasks.find(x=>x.id===complete.dataset.complete);if(t)setTaskDone(t);return;}
+  const editTask=e.target.closest('[data-edit-task]');if(editTask){const t=state.tasks.find(x=>x.id===editTask.dataset.editTask);if(t)openTaskForm(t);return;}
+  const delTask=e.target.closest('[data-delete-task]');if(delTask){if(confirm('این وظیفه حذف شود؟')){state.tasks=state.tasks.filter(t=>t.id!==delTask.dataset.deleteTask);saveState();renderAll();toast('وظیفه حذف شد.');}return;}
+  const editMember=e.target.closest('[data-edit-member]');if(editMember){const m=memberById(editMember.dataset.editMember);if(m)openMemberForm(m);return;}
+  const delMember=e.target.closest('[data-delete-member]');if(delMember){const m=memberById(delMember.dataset.deleteMember);if(m&&confirm(`عضو «${m.name}» حذف شود؟ وظایف او باقی می‌مانند اما بدون مسئول خواهند شد.`)){state.family=state.family.filter(x=>x.id!==m.id);state.tasks.forEach(t=>t.assigneeIds=t.assigneeIds.filter(id=>id!==m.id));saveState();renderAll();toast('عضو حذف شد و وظایف او حفظ شدند.');}return;}
+  const memberTasks=e.target.closest('[data-member-tasks]');if(memberTasks){taskView.member=memberTasks.dataset.memberTasks;taskView.status='all';$('#taskStatusFilter').value='all';openPage('tasks');$('#taskMemberFilter').value=taskView.member;renderTasks();return;}
+  const memberScores=e.target.closest('[data-member-scores]');if(memberScores){openMemberScoreDetails(memberScores.dataset.memberScores);return;}
+  const editItem=e.target.closest('[data-edit-item]');if(editItem){const i=state.inventory.find(x=>x.id===editItem.dataset.editItem);if(i)openItemForm(i);return;}
+  const delItem=e.target.closest('[data-delete-item]');if(delItem&&confirm('این قلم از فهرست موجودی حذف شود؟')){state.inventory=state.inventory.filter(x=>x.id!==delItem.dataset.deleteItem);saveState();renderAll();return;}
+  const editExpense=e.target.closest('[data-edit-expense]');if(editExpense){const x=state.expenses.find(v=>v.id===editExpense.dataset.editExpense);if(x)openExpenseForm(x);return;}
+  const delExpense=e.target.closest('[data-delete-expense]');if(delExpense&&confirm('این هزینه حذف شود؟')){state.expenses=state.expenses.filter(x=>x.id!==delExpense.dataset.deleteExpense);saveState();renderAll();return;}
+  const editEvent=e.target.closest('[data-edit-event]');if(editEvent){const x=state.events.find(v=>v.id===editEvent.dataset.editEvent);if(x)openEventForm(x);return;}
+  const delEvent=e.target.closest('[data-delete-event]');if(delEvent&&confirm('این یادآور حذف شود؟')){state.events=state.events.filter(x=>x.id!==delEvent.dataset.deleteEvent);saveState();renderAll();return;}
+  if(e.target.closest('#addTaskPage,#newTaskTop,#welcomeAddTask,[data-add-task-inline]')){openTaskForm();return;}
+  if(e.target.closest('#addMemberPage,#welcomeAddMember,#emptyAddMember')){openMemberForm();return;}
+  if(e.target.closest('#addItemPage')){openItemForm();return;}
+  if(e.target.closest('#addExpensePage')){openExpenseForm();return;}
+  if(e.target.closest('#addEventPage')){openEventForm();return;}
+  if(e.target.closest('#backupButton,#backupTop')){backup();return;}
+  if(e.target.closest('#restoreButton')){$('#restoreInput').click();return;}
+  if(e.target.closest('#exportTasks')){exportTasks();return;}
+  if(e.target.closest('#makeReportButton')){createReport();return;}
+  const download=e.target.closest('[data-download-report]');if(download){downloadReport(download.dataset.downloadReport);return;}
+  const share=e.target.closest('[data-share-report]');if(share){shareReport(share.dataset.shareReport);return;}
+  if(e.target.closest('#saveNotifySettings')){saveNotificationSettings();return;}
+  if(e.target.closest('#resetButton')){if(confirm('همه اعضا، وظایف، سوابق امتیاز، گزارش‌ها، هزینه‌ها و اطلاعات خانه‌یار از این مرورگر پاک شود؟ این کار قابل بازگشت نیست.')){state=newState();saveState();renderAll();renderNotificationSettings();toast('همه اطلاعات پاک شد.');}return;}
+});
+$('#taskSearch').addEventListener('input',e=>{taskView.search=e.target.value;renderTasks();});
+$('#taskMemberFilter').addEventListener('change',e=>{taskView.member=e.target.value;renderTasks();});
+$('#taskStatusFilter').addEventListener('change',e=>{taskView.status=e.target.value;renderTasks();});
+document.querySelectorAll('[data-report-period]').forEach(b=>b.addEventListener('click',()=>{currentReportPeriod=b.dataset.reportPeriod;renderReports();}));
+$('#itemSearch').addEventListener('input',renderShopping);$('#itemFilter').addEventListener('change',renderShopping);
+$('#restoreInput').addEventListener('change',e=>restoreFile(e.target.files[0]));
+
+// Basic migration notice for an existing installation.
+state=loadState();
 renderAll();
+if(state.settings.notifyEnabled&&('Notification' in window)&&Notification.permission==='granted')startNotificationChecker();
+if(localStorage.getItem(LEGACY_KEY)&&!localStorage.getItem('khanehyar_migration_notice_v2')){
+  localStorage.setItem('khanehyar_migration_notice_v2','1');
+  setTimeout(()=>toast('اطلاعات نسخه قبلی خانه‌یار منتقل شد. لطفاً از بخش پشتیبان، یک نسخه پشتیبان ذخیره کنید.'),700);
+}
 </script>
 </body>
 </html>
